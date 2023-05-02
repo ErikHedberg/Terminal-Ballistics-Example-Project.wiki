@@ -17,3 +17,4 @@ Choose from a set of built-in calibrated bullets or create your own using a simp
 
 
 ### Setup
+#### Step 1
