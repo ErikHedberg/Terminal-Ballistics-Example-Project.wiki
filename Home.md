@@ -88,6 +88,7 @@ For this you will need to access the subsystem directly.
 In most scenarios, "bHasId" should be ignored. It is used to signal to the subsystem that the provided bullet/projectile already has an Id and is set up with the default delegates.  
 ##### Adding Bullets:
 - `int AddBullet(FTBBulletSimData& ToAdd, AActor* Owner = nullptr, const bool bHasId = false)`
+- `int AddBullet(BulletPointer Bullet, AActor* Owner = nullptr, const bool bHasId = false)`
 - `int AddBulletFromDataAsset(const UBulletDataAsset* BulletDataAsset, AActor* Owner, int32 DebugType = 0)`  
 This is a helper function to allow you to pass in a bullet via it's data asset.  
 Note that "Owner" is __not__ optional in this case.
