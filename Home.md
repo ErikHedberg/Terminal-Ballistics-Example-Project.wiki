@@ -12,7 +12,7 @@ Choose from a set of built-in calibrated bullets or create your own using a simp
 ### Basic Requirements
 - Unreal Engine (5.0+)
 - A project using an engine version compatible with this plugin (5.0+)
-  - If you do not already have one or wish to start fresh, you can download the example project for your preferred engine version from (RELEASES LINK)
+  - If you do not already have one or wish to start fresh, you can download the example project for your preferred engine version from *__RELEASES LINK__*
 - The Terminal Ballistics plugin
 
 ### Installation
@@ -20,7 +20,7 @@ Once you have your project, open it in the Unreal Engine Editor.
 1. Open the "Plugins" menu and enable the "Terminal Ballistics" plugin.
 2. Restart the editor.
 3. Navigate to the "Terminal Ballistics" section in the "Project Settings" menu.
-   - Ensure settings are configured to your preferences. Primarily focus on "Surface Types" and "Projectile Trace Channel". See CONFIG LINK HERE for more information.
+   - Ensure settings are configured to your preferences. Primarily focus on "Surface Types" and "Projectile Trace Channel". See *__CONFIG LINK__* for more information.
 
 ______
 ### Terminal Ballistics Subsystem
