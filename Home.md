@@ -56,4 +56,103 @@ If you would like to immediately launch a bullet/projectile instead of adding it
 ##### Adding in bulk
 Adding and launching multiple projectiles at once can be achieved using the "Add Projectiles" node and the "Add And Fire Projectiles node. This works exactly the same as the previous examples, however these functions take in __arrays__ of information as parameters.  
 Currently bullets are not supported for bulk operations.  
-Note: You may notice multiple versions of these nodes, one is a member of the subsystem, while the other is a static function. Both do the same thing.  
+Note: You may notice multiple versions of these nodes, one is a member of the subsystem, while the other is a static function. Both do the same thing. 
+
+### Method 2: C++
+Relevant classes and includes:
+- `UTerminalBallisticsSubsystem` : `#include "Subsystems/TerminalBallisticsSubsystem.h"`
+- `UTerminalBallisticsStatics` : `#include "TerminalBallisticsStatics.h"`
+  - Provides some helper functions to easily and and fire a bullet/projectile in a single function call
+- `UBulletDataAsset` : `#include "BulletDataAsset.h"
+#### AddAndFire
+Here you have the option of using the static functions provided by `UTerminalBallisticsStatics` instead of directly accessing the subsystem. These functions will attempt to get the subsystem every call however, so keep that in mind.  
+For the Add/AddAndFire functions that return an int, this is the Id that was assigned to that bullet/projectile. If you plan on manually launching/removing the bullet/projectile, or want to keep track of it for when the "OnComplete" delegate is fired to identify the bullet/projectile that finished, then you should hold on to this.  
+Using UTerminalBallisticsStatics:
+- `AddAndFireBullet`/`AddAndFireProjectile`: Does what it says on the tin. Adds a bullet or projectile to the subsystem and immediately fires it.
+  - Signatures:
+    - `static void AddAndFireBullet(AActor* Owner, TSoftObjectPtr<UBulletDataAsset> Bullet, FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
+    - `static void AddAndFireProjectile(AActor* Owner, const FProjectile& Projectile, const FPhysMatProperties& ProjectilePhysicalProperties, FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
+  - Example usage:
+    - `UTerminalBallisticsStatics::AddAndFireBullet(this, Bullet, LaunchParams);`
+    - `UTerminalBallisticsStatics::AddAndFireProjectile(this, Projectile, FPhysMatProperties::GetDefault(), LaunchParams);`
+
+If you choose to reference the subsystem directly:
+- `int AddAndFireBullet(const UBulletDataAsset* BulletDataAsset, const FTBLaunchParams& LaunchParams, AActor* Owner = nullptr, int32 DebugType = 0)`
+- `int AddAndFireBullet(BulletPointer Bullet, const FTBLaunchParams& LaunchParams, AActor* Owner = nullptr, int32 DebugType = 0)`  
+- `int AddAndFireBullet(FTBBulletSimData& SimData, const FTBLaunchParams& LaunchParams, AActor* Owner = nullptr, int32 DebugType = 0)`
+- `int AddAndFireProjectile(FTBProjectileSimData& ProjectileSimData, const FTBLaunchParams& LaunchParams, AActor* Owner = nullptr, int32 DebugType = 0)`
+
+You'll notice that when using the subsystem, "Owner" is optional. However, if you do not provide one in the function call then the Owner __must__ be present in the "LaunchParams" struct.
+#### Adding, removing, and launching
+For this you will need to access the subsystem directly.  
+In most scenarios, "bHasId" should be ignored. It is used to signal to the subsystem that the provided bullet/projectile already has an Id and is set up with the default delegates.  
+##### Adding Bullets:
+- `int AddBullet(FTBBulletSimData& ToAdd, AActor* Owner = nullptr, const bool bHasId = false)`
+- `int AddBulletFromDataAsset(const UBulletDataAsset* BulletDataAsset, AActor* Owner, int32 DebugType = 0)`  
+This is a helper function to allow you to pass in a bullet via it's data asset.  
+Note that "Owner" is __not__ optional in this case.
+##### Adding Projectiles:
+- `int AddProjectile(FTBProjectileSimData& ToAdd, AActor* Owner = nullptr, const bool bHasId = false)`
+- `TArray<int> AddProjectiles(TArray<FTBProjectileSimData> ToAdd, AActor* Owner= nullptr)`  
+Same as the previous function, but this allows you to add multiple projectiles at once.
+
+##### Removing:
+- `void RemoveBullet(FTBBulletSimData& ToRemove)`
+- `void RemoveBulletById(const int Id)`
+- `void RemoveProjectile(FTBProjectileSimData& ToRemove)`
+- `void RemoveProjectileById(const int Id)`
+- `void RemoveProjectiles(TArray<FTBProjectileSimData> ToRemove)`
+- `void RemoveProjectilesById(TArray<int> ToRemove)`
+
+##### Launching/Firing
+- `void FireBullet(const int Id, const FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
+- `void FireProjectile(const int Id, const FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
+
+
+#### Advanced Usage: Callbacks
+In addition to the previously mentioned functions and nodes, there are alternative versions which allow you to pass in delegates which are automatically called when certain important events occur.  
+Currently, you can provide delegates to listen for the following:
+- Completion  
+This is fired when a bullet/projectile has terminated simulation, and contains the following information:
+  - Id : int  
+This is the Id of the bullet/projectile that has been terminated.
+  - Results : TArray\<FPredictProjectilePathResult\>&  
+An array of "FPredictProjectilePathResult" structures, which provide information about each point along the simulation path, the objects hit, etc...
+- Impacts  
+There are two variations of this event, one is triggered as soon as a bullet/projectile hits something, the other is triggered when the bullet/projectile __exits__ that object.  
+Both events will include a struct containing information about the hit, derived from the "FImpact" struct.  
+Bullets use the "FImpactParams" struct, while projectiles use the "FImpactParamsBasic" struct.
+- Injury  
+Triggered when the bullet/projectile hits an object that meets any of the following criteria:
+  - The hit component has the "HitZone" gameplay tag.
+  - The hit actor is a pawn.
+  - The hit component has either the "Flesh" or "Bone" tag. (These are not gameplay tags, just normal tags)
+  - The surface type of the hit component is either flesh or bone.
+This is similar to the impact event, and also returns the same impact struct, but also includes information about the injury in the form of an "FProjectileInjuryParams" struct. You can find more information on the contents of the "FProjectileInjuryParams" struct *__here MAKE LINK__*.
+
+In addition to the above, you can also use the "WithUpdate" variations to add a delegate that will be called every time the bullet/projectile has updated it's position. Keep in mind that this can be called multiple times per tick and may have performance drawbacks if used improperly.  
+The update event has an "FTBProjectileFlightData" struct which contains the current position of the bullet/projectile along with it's velocity and acceleration in meters per second.
+
+If you are using C++, you can instead pass a TFunction to be called on update with the following signature:
+`void Foo(const FTBProjectileFlightData&)`  
+Some examples:
+```cpp
+// Using a lambda function:
+auto OnUpdate = [](const FTBProjectileFlightData& CurrentFlightData)
+{
+    // Do something
+};
+Subsystem->AddAndFireBulletWithUpdate(Bullet, LaunchParams, OnUpdate);
+
+// Using a member function:
+UMyClass* MyClass = NewObject<UMyClass>();  
+auto MemberFunctionPtr = TFunction<void(const FTBProjectileFlightData&)>::CreateUObject(MyClass, UMyClass::OnUpdate);
+Subsystem->AddAndFireBulletWithUpdate(Bullet, LaunchParams, MemberFunctionPtr);
+
+// Using a regular function
+void OnUpdateFunction(const FTBProjectileFlightData& CurrentFlightData)
+{
+    // Do something
+}
+Subsystem->AddAndFireBulletWithUpdate(Bullet, LaunchParams, &OnUpdateFunction);
+```
