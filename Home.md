@@ -109,7 +109,7 @@ Same as the previous function, but this allows you to add multiple projectiles a
 - `void FireBullet(const int Id, const FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
 - `void FireProjectile(const int Id, const FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
 
-
+______
 #### Advanced Usage: Callbacks
 In addition to the previously mentioned functions and nodes, there are alternative versions which allow you to pass in delegates which are automatically called when certain important events occur.  
 Currently, you can provide delegates to listen for the following:
