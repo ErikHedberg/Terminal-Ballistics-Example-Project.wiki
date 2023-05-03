@@ -22,7 +22,7 @@ Once you have your project, open it in the Unreal Engine Editor.
 3. Navigate to the "Terminal Ballistics" section in the "Project Settings" menu.
    - Ensure settings are configured to your preferences. Primarily focus on "Surface Types" and "Projectile Trace Channel". See CONFIG LINK HERE for more information.
 
-
+______
 ### Terminal Ballistics Subsystem
 The Terminal Ballistics Subsystem is a tickable World Subsystem which shares the lifetime of the game world and exists only on the server.
 It is the hub through which you can add, remove, and fire both projectiles and bullets. Nearly all functions within are thread-safe.  
@@ -30,7 +30,7 @@ The basic overview of the subsystem is this:
 - Projectiles and bullets can be added, where they will be assigned Ids
 - When directed, the subsystem will launch a projectile/bullet with the provided Id using the given launch parameters
 - If a projectile/bullet has finished simulating or the user wishes for it to be removed, it will be removed from the subsystem.
-
+______
 ### Adding and Firing Projectiles
 There are two distinct types of simulated projectiles:
 - Projectile
@@ -42,8 +42,8 @@ Though represented internally as "Bullet", "FBullet", or "BulletPointer", user d
 
 
 #### Method 1: Using the Blueprint Graph
-_Most nodes will require an actor to serve as the projectile's "owner", so be sure that you can provide one._
-To add a bullet or projectile, simple use the "Add Bullet" or "Add Projectile" nodes respectively. You may notice multiple versions of these nodes, one is a member of the subsystem, while the other is a static function. Both do the same thing.
+_Most nodes will require an actor to serve as the projectile's "owner", so be sure that you can provide one._  
+To add a bullet or projectile, simple use the "Add Bullet" or "Add Projectile" nodes respectively.
 When adding a bullet/projectile, you will be given it's Id. This is effectively a reference to the bullet/projectile within the subsystem, so you shouldn't discard it.
 
 To remove a bullet/projectile from the subsystem, simply pass in the appropriate Id you obtained earlier into the "Remove Bullet" or "Remove Projectile" nodes.
@@ -55,4 +55,5 @@ If you would like to immediately launch a bullet/projectile instead of adding it
 
 ##### Adding in bulk
 Adding and launching multiple projectiles at once can be achieved using the "Add Projectiles" node and the "Add And Fire Projectiles node. This works exactly the same as the previous examples, however these functions take in __arrays__ of information as parameters.  
-Currently bullets are not supported for bulk operations.
+Currently bullets are not supported for bulk operations.  
+Note: You may notice multiple versions of these nodes, one is a member of the subsystem, while the other is a static function. Both do the same thing.  
