@@ -58,7 +58,7 @@ Adding and launching multiple projectiles at once can be achieved using the "Add
 Currently bullets are not supported for bulk operations.  
 Note: You may notice multiple versions of these nodes, one is a member of the subsystem, while the other is a static function. Both do the same thing. 
 
-### Method 2: C++
+#### Method 2: C++
 Relevant classes and includes:
 - `UTerminalBallisticsSubsystem` : `#include "Subsystems/TerminalBallisticsSubsystem.h"`
 - `UTerminalBallisticsStatics` : `#include "TerminalBallisticsStatics.h"`
