@@ -22,6 +22,8 @@ Once you have your project, open it in the Unreal Engine Editor.
 3. Navigate to the "Terminal Ballistics" section in the "Project Settings" menu.
    - Ensure settings are configured to your preferences. Primarily focus on "Surface Types" and "Projectile Trace Channel". See *__CONFIG LINK__* for more information.
 
+That's it, you're ready to go!
+
 ______
 ### Terminal Ballistics Subsystem
 The Terminal Ballistics Subsystem is a tickable World Subsystem which shares the lifetime of the game world and exists only on the server.
@@ -30,17 +32,16 @@ The basic overview of the subsystem is this:
 - Projectiles and bullets can be added, where they will be assigned Ids
 - When directed, the subsystem will launch a projectile/bullet with the provided Id using the given launch parameters
 - If a projectile/bullet has finished simulating or the user wishes for it to be removed, it will be removed from the subsystem.
-______
-### Adding and Firing Projectiles
+
 There are two distinct types of simulated projectiles:
 - Projectile
   - Described by the "FProjectile" struct, this represents a simple projectile in the shape of a capsule.
 - Bullet
-  - The main focus of the plugin, these are intended to represent bullets and include properties relating to their ballistic performance such as their sectional density and ballistic coefficient
-    - Currently, only G1 and G7 ballistic coefficients are supported
+  - The main focus of the plugin, these are intended to represent bullets and include properties relating to their ballistic performance such as their sectional density and ballistic coefficient.  
+Currently, only G1 and G7 ballistic coefficients are supported.  
 Though represented internally as "Bullet", "FBullet", or "BulletPointer", user defined bullets are stored as data assets of the type "UBulletDataAsset" in the content browser.
-
-
+______
+### Adding and Firing Projectiles
 #### Method 1: Using the Blueprint Graph
 _Most nodes will require an actor to serve as the projectile's "owner", so be sure that you can provide one._  
 To add a bullet or projectile, simple use the "Add Bullet" or "Add Projectile" nodes respectively.
