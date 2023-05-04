@@ -1,28 +1,28 @@
 # Plugin API
 
 ## Enums
-
+### Blueprint Exposed
 #### ETBProjectileSimulationType
 An enum for the type of projectile simulation.
 
-| Name     | Description                      | Default value |
+| Name     | Description                      | Value |
 |----------|----------------------------------|---------------|
-| Default  | Uses the physics engine to move the projectile over time. | N/A |
-| Instant  | Instantly moves the projectile to the hit location.     | N/A |
-| Realtime | Uses the physics engine to move the projectile over time, but with an added velocity boost to account for lost time. | N/A |
+| Default  | Uses the physics engine to move the projectile over time. | - |
+| Instant  | Instantly moves the projectile to the hit location.     | - |
+| Realtime | Uses the physics engine to move the projectile over time, but with an added velocity boost to account for lost time. | - |
 
 #### ETBPenetrationComplexity
 An enum for the complexity of the penetration calculation.
 
-| Name     | Description | Default value |
+| Name     | Description | Value |
 |----------|-------------|---------------|
-| Simplfied | Unimplemented | N/A |
-| Complex  | Uses the physical properties of the projectile and the impacted object to calculate penetration. | N/A |
+| Simplfied | Unimplemented | - |
+| Complex  | Uses the physical properties of the projectile and the impacted object to calculate penetration. | - |
 
 #### ETBBallisticsDebugType
 Used to enable different debug visualizations for ballistics.
 
-| Name           | Description                         | Default value |
+| Name           | Description                         | Value |
 |----------------|-------------------------------------|---------------|
 | None           | No debugging                        | 0             |
 | DrawDebugTrace | Draws a debug trace for the bullet.  | 2             |
@@ -31,7 +31,7 @@ Used to enable different debug visualizations for ballistics.
 #### EExitCodeLogLevel
 Determines the type of exit codes that are logged.
 
-| Name    | Description                         | Default value |
+| Name    | Description                         | Value |
 |---------|-------------------------------------|---------------|
 | None    | No logging                          | 0             |
 | Error   | Log only error messages             | 1             |
@@ -40,7 +40,7 @@ Determines the type of exit codes that are logged.
 #### EExitCodeLogFilter
 Determines which tasks should have their exit code logged.
 
-| Name             | Description                         | Default value |
+| Name             | Description                         | Value |
 |------------------|-------------------------------------|---------------|
 | BulletTasks      | Only log the bullet tasks           | 0             |
 | ProjectileTasks  | Only log the projectile tasks       | 1             |
@@ -49,40 +49,40 @@ Determines which tasks should have their exit code logged.
 #### ETBDragComplexity
 Levels of drag complexity.
 
-| Name     | Description | Default value |
+| Name     | Description | Value |
 |----------|-------------|---------------|
-| DEFAULT  | Uses the default drag settings. | N/A |
-| BASIC    | Uses the basic drag model.     | N/A |
-| ATMOSPHERIC | Accounts for the effects of altitude on drag. | N/A |
-| WIND | Accounts for the effects of wind on drag. | N/A |
-| WIND3D | Accounts for the effects of 3D wind on drag. | N/A |
-| COMPLEX  | Uses a complex drag model.     | N/A |
+| DEFAULT  | Uses the default drag settings. | - |
+| BASIC    | Uses the basic drag model.     | - |
+| ATMOSPHERIC | Accounts for the effects of altitude on drag. | - |
+| WIND | Accounts for the effects of wind on drag. | - |
+| WIND3D | Accounts for the effects of 3D wind on drag. | - |
+| COMPLEX  | Uses a complex drag model.     | - |
 
 #### ETBGModel
 Contains supported drag models.
 
-| Name    | Description         | Default value |
+| Name    | Description         | Value |
 |---------|---------------------|---------------|
-| None    | Hidden              | N/A           |
-| G1      | Uses the G1 model.  | N/A           |
-| G7      | Uses the G7 model.  | N/A           |
+| None    | Hidden              | - |
+| G1      | Uses the G1 model.  | - |
+| G7      | Uses the G7 model.  | - |
 
 #### ETBBulletVariation
 Contains bullet variations.
 
-| Name     | Description     | Default value |
+| Name     | Description     | Value |
 |----------|-----------------|---------------|
-| AP       | Armor Piercing  | N/A           |
-| SUBSONIC | Subsonic        | N/A           |
-| FMJ      | Full Metal Jacket | N/A         |
-| HOLLOW   | Hollow Point    | N/A           |
-| TRACER   | Tracer          | N/A           |
-| INCEND   | Incendiary      | N/A           |
-| FRANGIBLE | Frangible      | N/A           |
+| AP       | Armor Piercing  | - |
+| SUBSONIC | Subsonic        | - |
+| FMJ      | Full Metal Jacket | - |
+| HOLLOW   | Hollow Point    | - |
+| TRACER   | Tracer          | - |
+| INCEND   | Incendiary      | - |
+| FRANGIBLE | Frangible      | - |
 
 #### ETBPressureUnit
 Different units used to quantify pressure.  
-| Name | Description | Default Value |
+| Name | Description | Value |
 |------|-------------|---------------|
 | UNIT_PA | Pascals (Pa) | 0 |
 | UNIT_KPA | Kilopascals (KPa) | 1 |
@@ -95,3 +95,48 @@ For the metric units, if "n" is the underlying value of the enum value, the form
 
 ```cpp
 double NewPressureInPascals = OldPressure * pow(10.0, 3.0 * (uint8)OldPressureUnit);
+```
+#### ETBProjectileSize
+Projectile Size
+| Name | Description | Value |
+|--------|---------------|-----------------|
+| Small | Small Projectile | - |
+| Medium | Medium Projectile | - |
+| Large | Large Projectile | - |
+
+### C++ Only
+
+#### SimTaskExitCode
+Simulation Task Exit Code
+| Name | Description | Value |
+|--------|---------------|-----------------|
+| OTHER | Other Exit Code | 0 |
+| TIME_LIMIT | Time Limit Reached | 1 |
+| ZERO_VELOCITY | Zero Velocity | 2 |
+| ITERATION_LIMIT | Iteration Limit Reached | 3 |
+| NO_EXIT | No Exit Code | 9 |
+| INVALID_PROJECTILE | Invalid Projectile | 10 |
+| EARLY_TERMINATION | Task Terminated Early | 11 |
+| INVALID_DURATION | Invalid Duration | 12 |
+
+
+#### ETBThreadTaskAffinity
+Thread Task Affinity
+| Name | Description | Value |
+|--------|---------------|-----------------|
+| NONE | No Affinity | - |
+| BULLET_TASK | Bullet Simulation Task | - |
+| PROJECTILE_TASK | Projectile Simulation Task | - |
+| OTHER | Other Task | - |
+
+
+#### ETBThreadTaskOverflowType
+Thread Task Overflow Type
+| Name | Description | Value |
+|--------|---------------|-----------------|
+| Restrict | Restrict Task Overflows | - |
+| Allow | Allow Task Overflows | - |
+| CreateNew | Create New Task | - |
+
+## Structs
+
