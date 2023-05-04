@@ -188,7 +188,7 @@ Attributes:
 | - | double | EffectiveRange | 150.0 | Effective range (m). This controls roughly how far the Projectile can travel. |
 | - | FTBLocationAndDirection | FireTransform | - | Where the Projectile is being fired from, and which direction it is pointing. |
 | - | TArray\<TObjectPtr\<AActor\>\> | ToIgnore | - | Actors to ignore when checking for collision. |
-| - | TArray\<TEnumAsByte\<EObjectTypeQuery\>\> | ObjectTypes | [CollisionPresets::DefaultCollisionQueryTypes](../API) | - |
+| - | TArray\<EObjectTypeQuery\> | ObjectTypes | [CollisionPresets::DefaultCollisionQueryTypes](../API) | - |
 | - | TEnumAsByte\<ECollisionChannel\> | TraceChannel | ECC_GameTraceChannel10 | TraceChannel to use when checking for collision. |
 | - | uint8 | IgnoreOwner | true | Whether or not to ignore the "Owner" actor. |
 | - | TObjectPtr\<AActor\> | Owner | - | The "owner" of this projectile. |
