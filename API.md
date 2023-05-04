@@ -8,9 +8,9 @@ An enum for the type of projectile simulation.
 
 | Name     | Description                      | Value |
 |----------|----------------------------------|---------------|
-| Default  | Uses the physics engine to move the projectile over time. | - |
-| Instant  | Instantly moves the projectile to the hit location.     | - |
-| Realtime | Uses the physics engine to move the projectile over time, but with an added velocity boost to account for lost time. | - |
+| Default  | Uses the value set in configuration, or Realtime if it does not exist. | - |
+| Instant  | - | - |
+| Realtime | - | - |
 
 #### ETBPenetrationComplexity
 An enum for the complexity of the penetration calculation.
