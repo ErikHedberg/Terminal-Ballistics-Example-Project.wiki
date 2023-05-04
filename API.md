@@ -160,12 +160,6 @@ Attributes:
 | public | FVector | Velocity |
 | public | FVector | Acceleration |
 
-Constructors:
-| Specifiers | Signature | Access Specifier | Notes |
-|------------|-----------|------------------|-------|
-| - | `FTBProjectileFlightData()` | public | defaulted |
-| - | `FTBProjectileFlightData(const FVector& Location, const FVector& Velocity, const FVector& Acceleration)` | public | - |
-
 Member functions:
 | Return Type| Signature | Access Specifier | Notes |
 |------------|-----------|------------------|-------|
@@ -192,8 +186,13 @@ Attributes:
 |------------|------|------|---------------|-------|
 | public | double | ProjectileSpeed | 360.0 | Speed of the Projectile (m/s) |
 | public | double | EffectiveRange | 150.0 | Effective range (m). This controls roughly how far the Projectile can travel. |
-| public | FTBLocationAndDirection | FireTransform | FTransform::Identity | Where the Projectile is being fired from, and which direction it is pointing. |
-| public | TArray\<TObjectPtr\<AActor\>\> | ToIgnore | - | Actors to ignore when checking for collision |
-| public | TArray\<TEnumAsByte\<EObjectTypeQuery\>\> | ObjectTypes | [CollisionPresets::DefaultCollisionQueryTypes](API)
+| public | FTBLocationAndDirection | FireTransform | - | Where the Projectile is being fired from, and which direction it is pointing. |
+| public | TArray\<TObjectPtr\<AActor\>\> | ToIgnore | - | Actors to ignore when checking for collision. |
+| public | TArray\<TEnumAsByte\<EObjectTypeQuery\>\> | ObjectTypes | [CollisionPresets::DefaultCollisionQueryTypes](../API) |
+| public | TEnumAsByte\<ECollisionChannel\> | TraceChannel | ECC_GameTraceChannel10 | TraceChannel to use when checking for collision. |
+| public | uint8 | IgnoreOwner | true | Whether or not to ignore the "Owner" actor. |
+| public | TObjectPtr\<AActor\> | Owner | - | The "owner" of this projectile. |
+
+- WithNetSerializer : true
 
 ***More To Come***
