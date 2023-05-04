@@ -105,9 +105,8 @@ Projectile Size
 | Large | Large Projectile | - |
 
 ### C++ Only
-
 #### SimTaskExitCode
-Simulation Task Exit Code
+Exit Code for bullet/projectile simulation tasks describing the reason for termination.  
 | Name | Description | Value |
 |--------|---------------|-----------------|
 | OTHER | Other Exit Code | 0 |
@@ -121,7 +120,7 @@ Simulation Task Exit Code
 
 
 #### ETBThreadTaskAffinity
-Thread Task Affinity
+Type of tasks a thread prefers
 | Name | Description | Value |
 |--------|---------------|-----------------|
 | NONE | No Affinity | - |
@@ -139,4 +138,27 @@ Thread Task Overflow Type
 | CreateNew | Create New Task | - |
 
 ## Structs
+### Blueprint Exposed
+#### FEnvironmentData
+Struct used to describe various properties of the world environment.  
+Attributes:
+| Specifiers | Type | Name | Default Value | Description |
+|------------|------|------|---------|-------------|
+| public | double | WorldAltitude | 0.0 | Altitude of the world at Z=0 (meters) |
+| public | double | WorldTemperature | 10.0 | Temperature of the world at Z=0 (celsius) |
+| public | double | WorldHumidity | 0.5 | Relative Humidity of the world at Z=0 (%) |
 
+#### FOverlapArray
+Wrapper struct for `TArray<FOverlapResult>`  
+Attributes:
+| Specifiers | Type | Name |
+|------------|------|------|
+| public | TArray\<FOverlapResult\> | Overlaps |
+
+#### FCollisionParams
+Wrapper struct for `FCollisionQueryParams` and `FCollisionObjectQueryParams`, neither of which can be exposed to blueprints.  
+Attributes:
+| Specifiers | Type | Name |
+|------------|------|------|
+| public | FCollisionQueryParams | QueryParams |
+| public | FCollisionObjectQueryParams | ObjectQueryParams |
