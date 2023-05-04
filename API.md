@@ -179,4 +179,21 @@ Member functions:
 | void | `inline void SetAccelerationMeters(const FVector& NewAcceleration` | public | Sets new acceleration (m/s<sup>2</sup>) |
 | FVector | `inline FVector GetAccelerationMeters() const` | public | Returns acceleration in (m/s<sup>2</sup>) |
 
+- TIsPODType : true
+- WithSerializer : true
+- WithStructuredSerializer : true
+- WithNetSerializer : true
+- WithNetSharedSerialization : true
+
+#### FTBLaunchParams
+Parameters used to launch a bullet/projectile.  
+Attributes:
+| Specifiers | Type | Name | Default Value | Notes |
+|------------|------|------|---------------|-------|
+| public | double | ProjectileSpeed | 360.0 | Speed of the Projectile (m/s) |
+| public | double | EffectiveRange | 150.0 | Effective range (m). This controls roughly how far the Projectile can travel. |
+| public | FTBLocationAndDirection | FireTransform | FTransform::Identity | Where the Projectile is being fired from, and which direction it is pointing. |
+| public | TArray\<TObjectPtr\<AActor\>\> | ToIgnore | - | Actors to ignore when checking for collision |
+| public | TArray\<TEnumAsByte\<EObjectTypeQuery\>\> | ObjectTypes | [CollisionPresets::DefaultCollisionQueryTypes](API)
+
 ***More To Come***
