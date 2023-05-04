@@ -98,5 +98,5 @@ If bOverridePhysMats is set to true, then this table will be used as the primary
 
 ## Environment
 
-**EnvironmentData** : [`FEnvironmentData`](../API/#fenvironmentdata)  
+**EnvironmentData** : [`FEnvironmentData`](../API/#fenvironmentdata))  
 **Description**: Default world environment information.
