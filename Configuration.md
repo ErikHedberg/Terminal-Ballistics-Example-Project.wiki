@@ -1,5 +1,3 @@
-# An overview of configuration settings.
-
 ## Physical Materials
 
 **DefaultPhysicalMaterial** : `FName`  
