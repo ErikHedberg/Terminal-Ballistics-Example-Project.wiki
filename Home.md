@@ -65,6 +65,8 @@ Relevant classes and includes:
 - `UTerminalBallisticsStatics` : `#include "TerminalBallisticsStatics.h"`
   - Provides some helper functions to easily and and fire a bullet/projectile in a single function call
 - `UBulletDataAsset` : `#include "BulletDataAsset.h"
+- [`FTBProjectileFlightData`](../API#ftbprojectileflightdata) : `#include "TerminalBallisticsTypes.h`
+- [`FTBLaunchParams`](../API#ftblaunchparams) : `#include "TerminalBallisticsTypes.h"`
 #### AddAndFire
 Here you have the option of using the static functions provided by `UTerminalBallisticsStatics` instead of directly accessing the subsystem. These functions will attempt to get the subsystem every call however, so keep that in mind.  
 For the Add/AddAndFire functions that return an int, this is the Id that was assigned to that bullet/projectile. If you plan on manually launching/removing the bullet/projectile, or want to keep track of it for when the "OnComplete" delegate is fired to identify the bullet/projectile that finished, then you should hold on to this.  
