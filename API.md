@@ -1,4 +1,5 @@
 # Plugin API
+This is by no means an exhaustive list, and focuses mainly on blueprint exposed and commonly used data types.
 
 ## Enums
 ### Blueprint Exposed
@@ -147,21 +148,6 @@ Attributes:
 | public | double | WorldAltitude | 0.0 | Altitude of the world at Z=0 (meters) |
 | public | double | WorldTemperature | 10.0 | Temperature of the world at Z=0 (celsius) |
 | public | double | WorldHumidity | 0.5 | Relative Humidity of the world at Z=0 (%) |
-
-#### FOverlapArray
-Wrapper struct for `TArray<FOverlapResult>`  
-Attributes:
-| Specifiers | Type | Name |
-|------------|------|------|
-| public | TArray\<FOverlapResult\> | Overlaps |
-
-#### FCollisionParams
-Wrapper struct for `FCollisionQueryParams` and `FCollisionObjectQueryParams`, neither of which can be exposed to blueprints.  
-Attributes:
-| Specifiers | Type | Name |
-|------------|------|------|
-| public | FCollisionQueryParams | QueryParams |
-| public | FCollisionObjectQueryParams | ObjectQueryParams |
 
 
 ***More To Come***
