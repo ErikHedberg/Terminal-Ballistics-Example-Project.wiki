@@ -7,7 +7,7 @@
 **Description**: The fallback material tag to be used when the physical material cannot be determined from a hit result.  
 Though stored as an FName, this really points to a gameplay tag.
 
-**SurfaceTypes** : `FTBPhysicalSurfaceMappings`  
+**SurfaceTypes** : [`FTBPhysicalSurfaceMappings`](../API/#ftbphysicalsurfacemappings)  
 **Description**: Contains the mappings between material names and surface types.
 
 **MaterialPropertiesTable** : `TSoftObjectPtr<UDataTable>`  
