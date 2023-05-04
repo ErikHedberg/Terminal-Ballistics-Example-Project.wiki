@@ -150,4 +150,33 @@ Attributes:
 | public | double | WorldHumidity | 0.5 | Relative Humidity of the world at Z=0 (%) |
 
 
+#### FTBProjectileFlightData
+Struct used to keep track of position, velocity, and acceleration of a projectile.  
+Values are stored with unreal units for length (cm, cm/s, cm/s^2). Use the appropriate getters/setters when using meters.
+Attributes:
+| Specifiers | Type | Name |
+|------------|------|------|
+| public | FVector | Location |
+| public | FVector | Velocity |
+| public | FVector | Acceleration |
+
+Constructors:
+| Specifiers | Signature | Access Specifier | Notes |
+|------------|-----------|------------------|-------|
+| - | `FTBProjectileFlightData()` | public | defaulted |
+| - | `FTBProjectileFlightData(const FVector& Location, const FVector& Velocity, const FVector& Acceleration)` | public | - |
+
+Member functions:
+| Return Type| Signature | Access Specifier | Notes |
+|------------|-----------|------------------|-------|
+| void | `inline void SetLocation(const FVector& NewLocation)` | public | - |
+| void | `inline void SetLocationMeters(const FVector& NewLocation)` | public | Same as "SetLocation", but the input value is in meters not cm. |
+| FVector | `inline FVector GetLocationMeters() const` | public | Returns Location in meters. |
+| void | `inline FVector SetVelocity(const FVector& NewVelocity)` | public | Sets new velocity (cm/s) |
+| void | `inline void SetVelocityMeters(const FVector& NewVelocity)` | public | Sets new velocity (m/s) |
+| FVector | `inline FVector GetVelocityMeters() const` | public | Returns Velocity in m/s |
+| void | `inline void SetAcceleration(const FVector& NewAcceleration` | public | Sets new acceleration (cm/s<sup>2</sup>) |
+| void | `inline void SetAccelerationMeters(const FVector& NewAcceleration` | public | Sets new acceleration (m/s<sup>2</sup>) |
+| FVector | `inline FVector GetAccelerationMeters() const` | public | Returns acceleration in (m/s<sup>2</sup>) |
+
 ***More To Come***
