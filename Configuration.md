@@ -1,21 +1,102 @@
 # An overview of configuration settings.
 
 ## Physical Materials
-**DefaultPhysicalMaterial** : FName  
-The fallback material tag to be used when the physical material cannot be determined from a hit result.  
+
+**DefaultPhysicalMaterial** : `FName`  
+**Default Value:** `"PhysMat.Concrete"`  
+**Description**: The fallback material tag to be used when the physical material cannot be determined from a hit result.  
 Though stored as an FName, this really points to a gameplay tag.
 
-**SurfaceTypes** : FTBPhysicalSurfaceMappings  
-Contains the mappings between material names and surface types.
+**SurfaceTypes** : `FTBPhysicalSurfaceMappings`  
+**Description**: Contains the mappings between material names and surface types.
 
-**MaterialPropertiesTable** : TSoftObjectPtr\<UDataTable\>  
-Data table containing various materials and their properties.  
+**MaterialPropertiesTable** : `TSoftObjectPtr<UDataTable>`  
+**Default Value:** `/TerminalBallistics/Data/MaterialPropertyTable.MaterialPropertyTable`  
+**Description**: Data table containing various materials and their properties.  
 This is used as a fallback when a material cannot be determined from the built-in table.  
 If bOverridePhysMats is set to true, then this table will be used as the primary means of material lookup. (This is slower)
 
-**bOverridePhysMats** : bool  
-Whether or not to use the MaterialPropertiesTable as the primary source for material information.
+**bOverridePhysMats** : `bool`  
+**Default Value:** `false`  
+**Description**: Whether or not to use the MaterialPropertiesTable as the primary source for material information.
 
 ## Ballistics
 
-### Advanced
+**ProjectileTraceChannel** : `TEnumAsByte\<ECollisionChannel\>`  
+**Default Value:** `ECC_GameTraceChannel1`  
+**Description**: The Collision Channel to use when tracing for projectile collision.  
+
+**PenetrationComplexity** : `ETBPenetrationComplexity`  
+**Default Value:** `Complex`  
+**Description**: The type of penetration complexity to use.
+
+**DefaultDragComplexity** : `ETBDragComplexity`  
+**Default Value:** `Basic`  
+**Description**: The drag complexity mode to use by default.
+
+**DefaultSimType** : `ETBProjectileSimulationType`  
+**Default Value:** `Realtime`  
+**Description**: Default simulation type.
+
+**bEnableRicochets** : `bool`  
+**Default Value:** `true`  
+**Description**: Whether or not ricochets are enabled.
+
+**bEnableProjectileRicochets** : `bool`  
+**Default Value:** `true`  
+**Description**: Controls whether or not projectiles (not bullets) can ricochet.  
+*Note: This property is hidden when `bEnableRicochets` is false.*
+
+**bEnableBulletRicochets** : `bool`  
+**Default Value:** `true`  
+**Description**: Controls whether or not bullets can ricochet.  
+*Note: This property is hidden when `bEnableRicochets` is false.*
+
+**bEnableBulletDeformation** : `bool`  
+**Default Value:** `false`  
+**Description**: Enables bullet deformation. Caution: This is a work in progress!
+
+**MaximumProjectileSimulationDuration** : `float`  
+**Default Value:** `30.f`  
+**Description**: Maximum duration in seconds that a projectile can be simulated.
+
+**MaxProjectilePenetrations** : `int32`  
+**Default Value:** `25`  
+**Description**: Maximum number of objects that a projectile can penetrate before it is destroyed.
+
+**MinimumPenetrationDepth** : `float`  
+**Default Value:** `1e-3`  
+**Description**: Minimum penetration depth allowed before simulation is skipped. 0 Means no limit.
+
+**MaximumProjectileLaunchesPerTick** : `int32`  
+**Default Value:** `500`  
+**Description**: Maxmimum number of projectiles that can be launched in a single tick.
+
+**ThreadResponseConsumtionRate** : `int32`  
+**Default Value:** `100`  
+**Description**: Maximum number of results that will be received from the projectile thread each tick. Increasing this can heavily impact performance.
+
+**ThreadTickFrequency** : `float`  
+**Default Value:** `120`  
+**Description**: Frequency at which the projectile thread ticks. (ex: A frequency of 60 would result in the projectile thread ticking 60 times per second)
+
+**MaximumProjectileThreads** : `int32`  
+**Default Value:** `10`  
+**Description**: Maximum number of background threads that can be created and used for projectile simulation.
+*The typical number of threads will usually be lower than this. This is only a maximum.*
+
+## Logging
+
+**ExitCodeLogVerbosity** : `EExitCodeLogLevel`  
+**Default Value:** `None`  
+**Description**: Enables logging of projectile exit codes to the console and dictates verbosity. Projectile exit codes are generated when a projectile has finished simulation and they indicate the reason for termination.
+
+**ExitCodeLogFilter** : `EExitCodeLogFilter`  
+**Default Value:** `BulletTasks`  
+**Description**: Controls whether bullets, projectiles, or both will log exit codes.  
+*Note: This property is hidden when `ExitCodeLogVerbosity` is set to `None`.*
+
+## Environment
+
+**EnvironmentData** : `FEnvironmentData`  
+**Description**: Default world environment information.
