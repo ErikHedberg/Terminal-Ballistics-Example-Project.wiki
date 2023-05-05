@@ -182,17 +182,25 @@ Member functions:
 #### FTBLaunchParams
 Parameters used to launch a bullet/projectile.  
 Attributes:
-| Specifiers | Type | Name | Default Value | Notes |
-|------------|------|------|---------------|-------|
-| - | double | ProjectileSpeed | 360.0 | Speed of the Projectile (m/s) |
-| - | double | EffectiveRange | 150.0 | Effective range (m). This controls roughly how far the Projectile can travel. |
-| - | FTBLocationAndDirection | FireTransform | - | Where the Projectile is being fired from, and which direction it is pointing. |
-| - | TArray\<TObjectPtr\<AActor\>\> | ToIgnore | - | Actors to ignore when checking for collision. |
-| - | TArray\<EObjectTypeQuery\> | ObjectTypes | [DefaultCollisionQueryTypes](../API) | - |
-| - | TEnumAsByte\<ECollisionChannel\> | TraceChannel | ECC_GameTraceChannel10 | TraceChannel to use when checking for collision. |
-| - | uint8 | IgnoreOwner | true | Whether or not to ignore the "Owner" actor. |
-| - | TObjectPtr\<AActor\> | Owner | - | The "owner" of this projectile. |
+| Type | Name | Default Value | Notes |
+|------|------|---------------|-------|
+| double | ProjectileSpeed | 360.0 | Speed of the Projectile (m/s) |
+| double | EffectiveRange | 150.0 | Effective range (m). This controls roughly how far the Projectile can travel. |
+| FTBLocationAndDirection | FireTransform | - | Where the Projectile is being fired from, and which direction it is pointing. |
+| TArray\<TObjectPtr\<AActor\>\> | ToIgnore | - | Actors to ignore when checking for collision. |
+| TArray\<EObjectTypeQuery\> | ObjectTypes | [DefaultCollisionQueryTypes](../API) | - |
+| TEnumAsByte\<ECollisionChannel\> | TraceChannel | ECC_GameTraceChannel10 | TraceChannel to use when checking for collision. |
+| uint8 | IgnoreOwner | true | Whether or not to ignore the "Owner" actor. |
+| TObjectPtr\<AActor\> | Owner | - | The "owner" of this projectile. |
 
 - WithNetSerializer : true
+
+#### FTBLaunchData
+Contains launch params as well as the id of the projectile to be launched.  
+| Type | Name |
+|------|------|
+| FTBLaunchParams | LaunchParams |
+| int | Id |
+| int32 | DebugType |
 
 ***More To Come***
