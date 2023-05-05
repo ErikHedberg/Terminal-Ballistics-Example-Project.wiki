@@ -1,3 +1,12 @@
+# Console Variables
+**CVarBallisticsDebugDraw** : `bool`  
+**Name**: "tb.Ballistics.DrawImpactDebug"  
+**Description**: When set to true, debug lines will be drawn to visualize the path of projectiles. Additionally, debug points will be rendered for impact and penetration. 
+
+**CVarPrintBallisticsDebugInfo** : `bool`  
+**Name**: "tb.Ballistics.PrintBallisticsDebugInfo"  
+**Description**: Whether or not to print ballistics debug info. Mostly relates to penetration.  
+
 # An Overview of Configuration Settings
 
 ## Physical Materials
