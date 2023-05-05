@@ -66,7 +66,7 @@ Relevant classes and includes:
 - `UTerminalBallisticsSubsystem` : `#include "Subsystems/TerminalBallisticsSubsystem.h"`
 - `UTerminalBallisticsStatics` : `#include "TerminalBallisticsStatics.h"`
   - Provides some helper functions to easily and and fire a bullet/projectile in a single function call
-- `UBulletDataAsset` : `#include "BulletDataAsset.h"
+- `UBulletDataAsset` : `#include "BulletDataAsset.h"`
 - [`FTBProjectileFlightData`](../API#ftbprojectileflightdata) : `#include "TerminalBallisticsTypes.h`
 - [`FTBLaunchParams`](../API#ftblaunchparams) : `#include "TerminalBallisticsTypes.h"`
 #### AddAndFire
