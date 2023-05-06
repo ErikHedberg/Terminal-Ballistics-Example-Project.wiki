@@ -11,7 +11,8 @@ Simplistically, the system of equations governing our projectile movement are:
 0\\
 -9.81\\
 0
-\end{bmatrix} -\ \frac{\hat{F}_{D}( v)}{m}
+\end{bmatrix} -\ \frac{\hat{F}_{D}( v)}{m}\\
+&&&&\text{Where m is the mass of the projectile}&\\
 \end{gather*}
 ```
 ```math
