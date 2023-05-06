@@ -47,3 +47,28 @@ s & \text{is the speed relative to the fluid}
 \hat{A}_{D}(\hat{v}) \ =\ \frac{\hat{F}_{D}(\hat{v})}{m}
 \end{gather}
 ```
+
+## Integration
+#### Semi-implicit Euler
+```math
+\begin{gather}
+\begin{array}{ l c l }
+v_{n+1} & = & v_{n} +\ g( t_{n} ,x_{n}) \ \Delta t\\
+ &  & \\
+x_{n+1} & = & x_{n} +\ f( t_{n} ,x_{n+1}) \ \Delta t\\
+ & = & x_{n} +v_{n+1} \Delta t\\
+ & = & x_{n} +v_{n} +g( t_{n} ,x_{n}) \Delta t^{2}
+\end{array}\\
+\\
+\text{With}\\
+f(t, v) = v(t)\\
+g(t, v) = \dot{v}(t)\\
+\end{gather}
+```
+#### Velocity-Verlet
+```math
+\begin{gather}
+&x_{n+1} \;=\;x_{n} + v( t_{n}) \ \Delta t\ +\ \frac{1}{2} \ \dot{v}( t_{n}) \ \Delta t^{2}&\\
+&v_{n+1} \;=\;v_{n} +\frac{1}{2} \ [\dot{v}( t) +\dot{v}( t+\Delta t)] \ \Delta t&
+\end{gather}
+```
