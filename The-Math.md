@@ -30,15 +30,15 @@ We can define the one-dimensional drag force $F_D$ and the drag vector $\hat{F}_
 F_{D}( s) \ =\ \frac{1}{2} C_{D} \;A\; \rho \;s^{2} \notag\\
 \rho =1.225 \notag\\
 \\
-\hat{F}_{D}( v) \ =\ \begin{bmatrix}
+\hat{F_D}(\hat{v}) \ =\ \begin{bmatrix}
 F_{D}( v_{x})\\
 F_{D}( v_{y})\\
 F_{D}( v_{z})
 \end{bmatrix}\\
 \begin{array}{ c l }
 \text{Where:} & \\
-C_{D} & \text{is the coefficient of drag}\\
-a & \text{is the cross sectional area}\\
+\hat{C_D} & \text{is the coefficient of drag on each axis}\\
+\hat{A} & \text{is the cross sectional area on each axis}\\
 \rho  & \text{is the fluid density}\\
 s & \text{is the speed relative to the fluid}
 \end{array} \notag
