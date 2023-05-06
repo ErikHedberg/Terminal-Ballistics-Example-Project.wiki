@@ -12,15 +12,19 @@ Simplistically, the system of equations governing our projectile movement are:
 -9.81\\
 0
 \end{bmatrix} -\ \frac{\hat{F}_{D}( v)}{m}\\
-&&&&\text{Where m is the mass of the projectile}&\\
 \end{gather*}
 ```
+
 ```math
 \text{Equivalently: }\;\\
 \begin{gather*}
 \dot{x}(t)&\;=\;& v(t)\\
 \ddot{x}(t)&\;=\;& \dot{v}(t)
 \end{gather*}
+```
+  
+```math
+\text{Where m is the mass of the projectile}\\
 ```
 ## Drag
 Since this plugin aims to simulate the ballistics of high velocity projectiles, Reynolds numbers $\geq1000$ are assumed and as such Newton drag is used as opposed to the low-velocity case where Stoke's drag would be applicable.  
