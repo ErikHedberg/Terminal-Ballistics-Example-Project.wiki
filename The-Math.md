@@ -41,6 +41,9 @@ F_{D}( v_{z})
 \hat{A} & \text{is the cross sectional area on each axis}\\
 \rho  & \text{is the fluid density}\\
 s & \text{is the speed relative to the fluid}
-\end{array} \notag
+\end{array} \notag\\
+\notag\\
+\text{Consequently, the acceleration due to drag can be defined as:}\\
+\hat{A}_{D}(\hat{v}) \ =\ \frac{\hat{F}_{D}(\hat{v})}{m}
 \end{gather}
 ```
