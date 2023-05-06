@@ -1,4 +1,6 @@
 # Projectile Motion
+*Note: This only applies to a 3DOF flight model.*
+
 See <https://en.wikipedia.org/wiki/Projectile_motion> for the basics of projectile motion.
 
 Simplistically, the system of equations governing our projectile movement are:  
