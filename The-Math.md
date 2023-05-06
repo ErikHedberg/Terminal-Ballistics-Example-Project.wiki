@@ -20,7 +20,7 @@ Simplistically, the system of equations governing our projectile movement are:
 \end{gather*}
 ```
 ## Drag
-Since this plugin aims to simulate the ballistics of high velocity projectiles, Reynolds numbers above 1000 are assumed and as such Newton drag is used as opposed to the low-velocity case where Stoke's drag would be applicable.  
+Since this plugin aims to simulate the ballistics of high velocity projectiles, Reynolds numbers $gte 1000 are assumed and as such Newton drag is used as opposed to the low-velocity case where Stoke's drag would be applicable.  
 We can define the one-dimensional drag force $F_D$ and the drag vector $\hat{F}_D$ as  
 ```math
 \begin{gather}
