@@ -4,26 +4,23 @@ See <https://en.wikipedia.org/wiki/Projectile_motion> for the basics of projecti
 Simplistically, the system of equations governing our projectile movement are:  
 ```math
 \begin{gather*}
-\begin{array}{ c c l c c c c }
- \begin{array}{l}
-\frac{\Delta x}{\Delta t} \ \ \\
-\ 
-\end{array} & = & v( t) &  &  & \ = & f( t,v)\\
+\frac{\Delta x}{\Delta t} & = & v(t) & \\\
 \frac{\Delta v}{\Delta t} & = & \dot{v}( t) \  & = & \begin{bmatrix}
 0\\
 -9.81\\
 0
-\end{bmatrix} -\ \frac{\hat{F}_{D}( v)}{m} & \ = & g( t,v)
-\end{array}\\
-\\
-\begin{array}{ c c c }
-\dot{x} & = & f( t,v)\\
-\ddot{x} & = & g( t,\ v)
-\end{array}\\
+\end{bmatrix} -\ \frac{\hat{F}_{D}( v)}{m}
+\end{gather*}
+```
+```math
+\text{Equivalently: }\;\\
+\begin{gather*}
+\dot{x}(t)&\;=\;& v(t)\\
+\ddot{x}(t)&\;=\;& \dot{v}(t)
 \end{gather*}
 ```
 ## Drag
-Since this plugin aims to simulate the ballistics of high velocity projectiles, a Reynolds number above 1000 is assumed and as such Newton drag is used as opposed to the low-velocity case where Stoke's drag would be applicable.  
+Since this plugin aims to simulate the ballistics of high velocity projectiles, Reynolds numbers above 1000 are assumed and as such Newton drag is used as opposed to the low-velocity case where Stoke's drag would be applicable.  
 We can define the one-dimensional drag force $F_D$ and the drag vector $\hat{F}_D$ as  
 ```math
 \begin{gather}
