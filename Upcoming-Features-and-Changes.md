@@ -1,4 +1,12 @@
 # Ballistics
+
+- [ ] Enhanced external ballistics
+  - [ ] Spin drift
+  - [ ] Expanded transonic instability
+  - [ ] Magnus effect
+  - [ ] Coriolis effect
+  - [ ] Induced lift 
+
 ## Ricochet
  - [ ] Deterministic ricochet model, taking a more realistic approach
  - [ ] Optional simplified and customizable ricochets, allowing for users to specify ricochet criteria
