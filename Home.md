@@ -12,7 +12,7 @@ Choose from a set of built-in calibrated bullets or create your own using a simp
 ### Basic Requirements
 - Unreal Engine (5.0+)
 - A project using an engine version compatible with this plugin (5.0+)
-  - If you do not already have one or wish to start fresh, you can download the example project for your preferred engine version from here.
+  - If you do not already have one or wish to start fresh, you can download the example project for your preferred engine version from [here](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/wiki/Example-Project-Links).
 - The Terminal Ballistics plugin
 
 ### Installation
