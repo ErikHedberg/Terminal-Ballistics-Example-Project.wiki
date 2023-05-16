@@ -67,8 +67,8 @@ Relevant classes and includes:
 - `UTerminalBallisticsStatics` : `#include "TerminalBallisticsStatics.h"`
   - Provides some helper functions to easily and and fire a bullet/projectile in a single function call
 - `UBulletDataAsset` : `#include "BulletDataAsset.h"`
-- [`FTBProjectileFlightData`](../API#ftbprojectileflightdata) : `#include "TerminalBallisticsTypes.h`
-- [`FTBLaunchParams`](../API#ftblaunchparams) : `#include "TerminalBallisticsTypes.h"`
+- [`FTBProjectileFlightData`](../wiki/API#ftbprojectileflightdata) : `#include "TerminalBallisticsTypes.h`
+- [`FTBLaunchParams`](../wiki/API#ftblaunchparams) : `#include "TerminalBallisticsTypes.h"`
 #### AddAndFire
 Here you have the option of using the static functions provided by `UTerminalBallisticsStatics` instead of directly accessing the subsystem. These functions will attempt to get the subsystem every call however, so keep that in mind.  
 For the Add/AddAndFire functions that return an int, this is the Id that was assigned to that bullet/projectile. If you plan on manually launching/removing the bullet/projectile, or want to keep track of it for when the "OnComplete" delegate is fired to identify the bullet/projectile that finished, then you should hold on to this.  
@@ -134,7 +134,7 @@ Triggered when the bullet/projectile hits an object that meets any of the follow
   - The hit actor is a pawn.
   - The hit component has either the "Flesh" or "Bone" tag. (These are not gameplay tags, just normal tags)
   - The surface type of the hit component is either flesh or bone.
-This is similar to the impact event, and also returns the same impact struct, but also includes information about the injury in the form of an "FProjectileInjuryParams" struct. You can find more information on the contents of the "FProjectileInjuryParams" struct *__here MAKE LINK__*.
+This is similar to the impact event, and also returns the same impact struct, but also includes information about the injury in the form of an "FProjectileInjuryParams" struct. You can find more information on the contents of the "FProjectileInjuryParams" struct [here](../wiki/API#fprojectileinjuryparams.
 
 In addition to the above, you can also use the "WithUpdate" variations to add a delegate that will be called every time the bullet/projectile has updated it's position. Keep in mind that this can be called multiple times per tick and may have performance drawbacks if used improperly.  
 The update event has an "FTBProjectileFlightData" struct which contains the current position of the bullet/projectile along with it's velocity and acceleration in meters per second.
