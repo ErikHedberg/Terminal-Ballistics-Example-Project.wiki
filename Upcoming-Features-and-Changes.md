@@ -15,7 +15,7 @@
  - [ ] Optional simplified penetration functions, with more user control
  - [ ] Account for additional modes of material failure
  - [ ] Include more material properties
- - [ ] Deflection caused by non-oblique penetration
+ - [ ] Deflection caused by oblique penetration
 
 ## Bullet Deformation
  - [ ] Refined bullet deformation calculations
