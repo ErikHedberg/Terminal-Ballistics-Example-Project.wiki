@@ -5,7 +5,9 @@
   - [ ] Expanded transonic instability
   - [ ] Magnus effect
   - [ ] Coriolis effect
-  - [ ] Induced lift 
+  - [ ] Induced lift
+
+- [ ] Simpler internal bullet shape representation
 
 ## Ricochet
  - [ ] Deterministic ricochet model, taking a more realistic approach
