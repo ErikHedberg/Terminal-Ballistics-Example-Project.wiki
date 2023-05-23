@@ -21,7 +21,8 @@ An enum for the complexity of the penetration calculation.
 | Complex  | Uses the physical properties of the projectile and the impacted object to calculate penetration. | - |
 
 #### ETBBallisticsDebugType
-Used to enable different debug visualizations for ballistics.
+Used to enable different debug visualizations for ballistics.  
+This is used as a "BitFlag" type enum in the editor.
 
 | Name           | Description                         | Value |
 |----------------|-------------------------------------|---------------|
@@ -48,7 +49,7 @@ Determines which tasks should have their exit code logged.
 | Both             | Log both the bullet and projectile tasks | 2       |
 
 #### ETBDragComplexity
-Levels of drag complexity.
+Levels of drag complexity.  
 
 | Name     | Description | Value |
 |----------|-------------|---------------|
