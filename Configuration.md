@@ -37,7 +37,8 @@ If bOverridePhysMats is set to true, then this table will be used as the primary
 
 **PenetrationComplexity** : [`ETBPenetrationComplexity`](../API#etbpenetrationcomplexity)  
 **Default Value:** `Complex`  
-**Description**: The type of penetration complexity to use.
+**Description**: The type of penetration complexity to use.  
+*Only `Complex` mode implemented*
 
 **DefaultDragComplexity** : [`ETBDragComplexity`](../API#etbdragcomplexity)  
 **Default Value:** `Basic`  
@@ -63,7 +64,7 @@ If bOverridePhysMats is set to true, then this table will be used as the primary
 
 **bEnableBulletDeformation** : `bool`  
 **Default Value:** `false`  
-**Description**: Enables bullet deformation. Caution: This is a work in progress!
+**Description**: Enables bullet deformation.  Caution: This is a work in progress!
 
 **MaximumProjectileSimulationDuration** : `float`  
 **Default Value:** `30.f`  
@@ -75,11 +76,11 @@ If bOverridePhysMats is set to true, then this table will be used as the primary
 
 **MinimumPenetrationDepth** : `float`  
 **Default Value:** `1e-3`  
-**Description**: Minimum penetration depth allowed before simulation is skipped. 0 Means no limit.
+**Description**: Minimum penetration depth allowed before simulation of penetration is skipped. 0 Means no limit.
 
 **MaximumProjectileLaunchesPerTick** : `int32`  
 **Default Value:** `500`  
-**Description**: Maxmimum number of projectiles that can be launched in a single tick.
+**Description**: Maximum number of projectiles that can be launched in a single tick.
 
 **ThreadResponseConsumtionRate** : `int32`  
 **Default Value:** `100`  
