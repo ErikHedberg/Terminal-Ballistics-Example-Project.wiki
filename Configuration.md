@@ -17,7 +17,7 @@
 Though stored as an FName, this really points to a gameplay tag.
 
 **SurfaceTypes** : [`FTBPhysicalSurfaceMappings`](../API#ftbphysicalsurfacemappings)  
-**Description**: Contains the mappings between material names and surface types.
+**Description**: Contains the mappings between material names and surface types. This only applies to the built-in material table, custom data tables won't use this.
 
 **MaterialPropertiesTable** : `TSoftObjectPtr<UDataTable>`  
 **Default Value:** `/TerminalBallistics/Data/MaterialPropertyTable.MaterialPropertyTable`  
