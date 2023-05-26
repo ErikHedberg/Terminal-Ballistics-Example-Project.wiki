@@ -7,7 +7,8 @@ The aim of this plugin is to allow anyone to integrate complex and realistic bal
 Choose from a set of built-in calibrated bullets or create your own using a simple to use data asset driven system with plenty of options to choose from.
 
 
-*There is currently a known bug where penetrations are calculated incorrectly in Unreal Engine version 5.2*
+*There is currently a known bug where penetrations are calculated incorrectly in Unreal Engine version 5.2*  
+*A bugfix has been submitted to the marketplace and is pending approval.*
 ## Quick-Start
 ### Basic Requirements
 - Unreal Engine (5.0+)
