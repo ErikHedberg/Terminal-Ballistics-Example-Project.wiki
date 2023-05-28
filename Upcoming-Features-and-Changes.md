@@ -24,6 +24,6 @@
 
 # Misc
 - [ ] Visual representation of bullets and projectiles. (Likely using a niagara system)
-- [ ] More supported platforms
-  - [ ] Linux/LinuxArm64
-  - [ ] MacOS
+- [x] More supported platforms
+  - [x] Linux/LinuxArm64
+  - [x] MacOS
