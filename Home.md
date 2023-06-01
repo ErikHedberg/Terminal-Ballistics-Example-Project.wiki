@@ -152,7 +152,7 @@ auto OnUpdate = [](const FTBProjectileFlightData& CurrentFlightData)
 Subsystem->AddAndFireBulletWithUpdate(Bullet, LaunchParams, OnUpdate);
 
 // Using a member function:
-UMyClass* MyClass = NewObject<UMyClass>(); // Some pointer to a class/struct with the member function you want  
+UMyClass* MyClass = InstanceOfMyClass; // Some pointer to a class/struct with the member function you want  
 auto MemberFunctionPtr = TFunction<void(const FTBProjectileFlightData&)>::CreateUObject(MyClass, UMyClass::OnUpdate);
 Subsystem->AddAndFireBulletWithUpdate(Bullet, LaunchParams, MemberFunctionPtr);
 
