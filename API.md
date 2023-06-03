@@ -152,7 +152,7 @@ Attributes:
 
 
 ### FTBPhysMatMapping
-Provides a mapping between a surface type, physical material asset, and gameplay tag.
+Provides a mapping between a surface type, physical material asset, and gameplay tag.  
 Attributes:
 | Specifiers | Type | Name |
 |------------|------|------|
@@ -163,7 +163,7 @@ Attributes:
 
 
 ### FTBPhysicalSurfaceMappings
-Provides a mapping between material names, surface types, physical materials, and gameplay tags.
+Provides a mapping between material names, surface types, physical materials, and gameplay tags.  
 Attributes:
 | Specifiers | Type | Name | Description |
 |------------|------|------|-------------|
