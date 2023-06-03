@@ -35,16 +35,16 @@ If bOverridePhysMats is set to true, then this table will be used as the primary
 **Default Value:** `ECC_GameTraceChannel1`  
 **Description**: The Collision Channel to use when tracing for projectile collision.  
 
-**PenetrationComplexity** : [`ETBPenetrationComplexity`](../API#etbpenetrationcomplexity)  
+**PenetrationComplexity** : [`ETBPenetrationComplexity`](API#etbpenetrationcomplexity)  
 **Default Value:** `Complex`  
 **Description**: The type of penetration complexity to use.  
 *Only `Complex` mode implemented*
 
-**DefaultDragComplexity** : [`ETBDragComplexity`](../API#etbdragcomplexity)  
+**DefaultDragComplexity** : [`ETBDragComplexity`](API#etbdragcomplexity)  
 **Default Value:** `Basic`  
 **Description**: The drag complexity mode to use by default.
 
-**DefaultSimType** : [`ETBProjectileSimulationType`](../API#etbprojectilesimulationtype)  
+**DefaultSimType** : [`ETBProjectileSimulationType`](API#etbprojectilesimulationtype)  
 **Default Value:** `Realtime`  
 **Description**: Default simulation type.
 
@@ -97,16 +97,16 @@ If bOverridePhysMats is set to true, then this table will be used as the primary
 
 ## Logging
 
-**ExitCodeLogVerbosity** : [`EExitCodeLogLevel`](../API#eexitcodeloglevel)  
+**ExitCodeLogVerbosity** : [`EExitCodeLogLevel`](API#eexitcodeloglevel)  
 **Default Value:** `None`  
 **Description**: Enables logging of projectile exit codes to the console and dictates verbosity. Projectile exit codes are generated when a projectile has finished simulation and they indicate the reason for termination.
 
-**ExitCodeLogFilter** : [`EExitCodeLogFilter`](../API#eexitcodelogfilter)  
+**ExitCodeLogFilter** : [`EExitCodeLogFilter`](API#eexitcodelogfilter)  
 **Default Value:** `BulletTasks`  
 **Description**: Controls whether bullets, projectiles, or both will log exit codes.  
 *Note: This property is hidden when `ExitCodeLogVerbosity` is set to `None`.*
 
 ## Environment
 
-**EnvironmentData** : [`FEnvironmentData`](../API#fenvironmentdata)  
+**EnvironmentData** : [`FEnvironmentData`](API#fenvironmentdata)  
 **Description**: Default world environment information.
