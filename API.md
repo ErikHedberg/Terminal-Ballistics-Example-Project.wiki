@@ -157,8 +157,8 @@ Attributes:
 | Specifiers | Type | Name |
 |------------|------|------|
 | public | FGameplayTag | Tag |
-| public | TEnumAsByte<EPhysicalSurface> | SurfaceType |
-| public | TSoftObjectPtr<UPhysicalMaterial> | PhysicalMaterial |
+| public | TEnumAsByte\<EPhysicalSurface\> | SurfaceType |
+| public | TSoftObjectPtr\<UPhysicalMaterial\> | PhysicalMaterial |
 | protected | FTBPhysMatMapping | DefaultMapping |
 
 
@@ -168,7 +168,7 @@ Attributes:
 | Specifiers | Type | Name | Description |
 |------------|------|------|-------------|
 | public | bool | bOverwriteConfig | Will attempt to add all of the preset surface types to the project. Use with caution. |
-| public | TMap<FName, [FTBPhysMatMapping](#ftbphysmatmapping)> | Mappings | |
+| public | TMap\<FName, [FTBPhysMatMapping](#ftbphysmatmapping)\> | Mappings | |
 
 
 #### FTBProjectileFlightData
