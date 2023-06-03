@@ -93,7 +93,7 @@ Different units used to quantify pressure.
 | UNIT_PSI | Pounds per Square Inch (psi) | 10 |
 | UNIT_ATM | Atmospheres (Atm) | 11 |
 
-For the metric units, if "n" is the underlying value of the enum value, the formula p x 10<sup>3n</sup> will convert a pressure "p" into pascals. For example:
+For the metric units, if "n" is the underlying value of the enumeration, the formula p x 10<sup>3n</sup> will convert a pressure "p" into pascals. For example:
 
 ```cpp
 double NewPressureInPascals = OldPressure * pow(10.0, 3.0 * (uint8)OldPressureUnit);
