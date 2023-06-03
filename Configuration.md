@@ -16,8 +16,8 @@
 **Description**: The fallback material tag to be used when the physical material cannot be determined from a hit result.  
 Though stored as an FName, this really points to a gameplay tag.
 
-**SurfaceTypes** : [`FTBPhysicalSurfaceMappings`](../API#ftbphysicalsurfacemappings)  
-**Description**: Contains the mappings between material names and surface types. This only applies to the built-in material table, custom data tables won't use this.
+**PhysicalMaterialMappings** : [`FTBPhysicalSurfaceMappings`](../API#ftbphysicalsurfacemappings)  
+**Description**: Contains the mappings between material names, surface types, gameplay tags, and physical materials. This does not apply to custom data tables.
 
 **MaterialPropertiesTable** : `TSoftObjectPtr<UDataTable>`  
 **Default Value:** `/TerminalBallistics/Data/MaterialPropertyTable.MaterialPropertyTable`  
