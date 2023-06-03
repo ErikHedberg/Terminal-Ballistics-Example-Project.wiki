@@ -163,3 +163,11 @@ void OnUpdateFunction(const FTBProjectileFlightData& CurrentFlightData)
 }
 Subsystem->AddAndFireBulletWithUpdate(Bullet, LaunchParams, &OnUpdateFunction);
 ```
+### Material Setup
+To determine what to do when a bullet hits an object, it needs some way to figure out the material properties of that object.  
+#### Physical Materials
+Primarily, this done through the assignment of a PhysicalMaterial to the object, which can be assigned to the materials it is using. It can also be manually overridden per object through the "Physical Material Override" property for the component.
+#### Gameplay Tags
+Alternatively, if your object implements the "IGameplayTagAssetInterface", you can assign it's material using a gameplay tag.  
+Material gameplay tags should have a parent of "PhysMat" (ex: "PhysMat.Concrete"), and are associated with a PhysicalMaterial asset and surface type in the configuration settings under "PhysicalMaterialMappings".
+However, keep in mind that gameplay tags take precedence over physical materials.
