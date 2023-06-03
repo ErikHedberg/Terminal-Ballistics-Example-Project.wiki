@@ -151,6 +151,26 @@ Attributes:
 | public | double | WorldHumidity | 0.5 | Relative Humidity of the world at Z=0 (%) |
 
 
+### FTBPhysMatMapping
+Provides a mapping between a surface type, physical material asset, and gameplay tag.
+Attributes:
+| Specifiers | Type | Name |
+|------------|------|------|
+| public | FGameplayTag | Tag |
+| public | TEnumAsByte<EPhysicalSurface> | SurfaceType |
+| public | TSoftObjectPtr<UPhysicalMaterial> | PhysicalMaterial |
+| protected | FTBPhysMatMapping | DefaultMapping |
+
+
+### FTBPhysicalSurfaceMappings
+Provides a mapping between material names, surface types, physical materials, and gameplay tags.
+Attributes:
+| Specifiers | Type | Name | Description |
+|------------|------|------|-------------|
+| public | bool | bOverwriteConfig | Will attempt to add all of the preset surface types to the project. Use with caution. |
+| public | TMap<FName, [FTBPhysMatMapping](#ftbphysmatmapping)> | Mappings | |
+
+
 #### FTBProjectileFlightData
 Struct used to keep track of position, velocity, and acceleration of a projectile.  
 Values are stored with unreal units for length (cm, cm/s, cm/s^2). Use the appropriate getters/setters when using meters.
