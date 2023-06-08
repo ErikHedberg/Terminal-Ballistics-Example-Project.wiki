@@ -73,7 +73,7 @@ Relevant classes and includes:
 - `UBulletDataAsset` : `#include "BulletDataAsset.h"`
 - [`FTBProjectileFlightData`](../wiki/API#ftbprojectileflightdata) : `#include "TerminalBallisticsTypes.h`
 - [`FTBLaunchParams`](../wiki/API#ftblaunchparams) : `#include "TerminalBallisticsTypes.h"`
-#### AddAndFire
+##### AddAndFire
 Here you have the option of using the static functions provided by `UTerminalBallisticsStatics` instead of directly accessing the subsystem. These functions will attempt to get the subsystem every call however, so keep that in mind.  
 For the Add/AddAndFire functions that return an int, this is the Id that was assigned to that bullet/projectile. If you plan on manually launching/removing the bullet/projectile, or want to keep track of it for when the "OnComplete" delegate is fired to identify the bullet/projectile that finished, then you should hold on to this.  
 Using UTerminalBallisticsStatics:
@@ -92,21 +92,21 @@ If you choose to reference the subsystem directly:
 - `int AddAndFireProjectile(FTBProjectileSimData& ProjectileSimData, const FTBLaunchParams& LaunchParams, AActor* Owner = nullptr, int32 DebugType = 0)`
 
 You'll notice that when using the subsystem, "Owner" is optional. However, if you do not provide one in the function call then the Owner __must__ be present in the "LaunchParams" struct.
-#### Adding, removing, and launching
+##### Adding, removing, and launching
 For this you will need to access the subsystem directly.  
 In most scenarios, "bHasId" should be ignored. It is used to signal to the subsystem that the provided bullet/projectile already has an Id and is set up with the default delegates.  
-##### Adding Bullets:
+###### Adding Bullets:
 - `int AddBullet(FTBBulletSimData& ToAdd, AActor* Owner = nullptr, const bool bHasId = false)`
 - `int AddBullet(BulletPointer Bullet, AActor* Owner = nullptr, const bool bHasId = false)`
 - `int AddBulletFromDataAsset(const UBulletDataAsset* BulletDataAsset, AActor* Owner, int32 DebugType = 0)`  
 This is a helper function to allow you to pass in a bullet via it's data asset.  
 Note that "Owner" is __not__ optional in this case.
-##### Adding Projectiles:
+###### Adding Projectiles:
 - `int AddProjectile(FTBProjectileSimData& ToAdd, AActor* Owner = nullptr, const bool bHasId = false)`
 - `TArray<int> AddProjectiles(TArray<FTBProjectileSimData> ToAdd, AActor* Owner= nullptr)`  
 Same as the previous function, but this allows you to add multiple projectiles at once.
 
-##### Removing:
+###### Removing:
 - `void RemoveBullet(FTBBulletSimData& ToRemove)`
 - `void RemoveBulletById(const int Id)`
 - `void RemoveProjectile(FTBProjectileSimData& ToRemove)`
@@ -114,7 +114,7 @@ Same as the previous function, but this allows you to add multiple projectiles a
 - `void RemoveProjectiles(TArray<FTBProjectileSimData> ToRemove)`
 - `void RemoveProjectilesById(TArray<int> ToRemove)`
 
-##### Launching/Firing
+###### Launching/Firing
 - `void FireBullet(const int Id, const FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
 - `void FireProjectile(const int Id, const FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
 
