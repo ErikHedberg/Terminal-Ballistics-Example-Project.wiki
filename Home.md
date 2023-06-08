@@ -9,6 +9,9 @@ Choose from a set of built-in calibrated bullets or create your own using a simp
 
 *There is currently a known bug where penetrations are calculated incorrectly in Unreal Engine version 5.2*  
 *A bugfix has been submitted to the marketplace and is pending approval.*
+
+*There is also a known crash that occurs when the "OnBulletInjure/OnProjectileInjure" delegates are broadcast under certain conditions.*  
+*This also has a fix pending approval*
 ## Quick-Start
 ### Basic Requirements
 - Unreal Engine (5.0+)
