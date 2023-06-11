@@ -16,7 +16,7 @@
 ## Penetration
  - [ ] Optional simplified penetration functions, with more user control
  - [ ] Account for additional modes of material failure
- - [ ] Include more material properties
+ - [x] Include more material properties
  - [ ] Deflection caused by oblique penetration
 
 ## Bullet Deformation
@@ -24,6 +24,3 @@
 
 # Misc
 - [ ] Visual representation of bullets and projectiles. (Likely using a niagara system)
-- [x] More supported platforms
-  - [x] Linux/LinuxArm64
-  - [x] MacOS
