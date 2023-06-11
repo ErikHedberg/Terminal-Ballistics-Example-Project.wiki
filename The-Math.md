@@ -78,3 +78,5 @@ g(t, v) = \dot{v}(t)\\
 &v_{n+1} \;=\;v_{n} +\frac{1}{2} \ [\dot{v}( t) +\dot{v}( t+\Delta t)] \ \Delta t&
 \end{gather}
 ```
+
+Though both are implemented, Velocity-Verlet is currently used over the Semi-Implicit Euler method due to it's higher accuracy, lower error, and lower drift for a similar computational price.
