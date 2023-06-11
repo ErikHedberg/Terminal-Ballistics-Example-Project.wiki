@@ -56,7 +56,7 @@ s & \text{is the speed relative to the fluid}
 \end{gather}
 ```
 Air density and the coefficient of drag are shown to be constant here for simplicity.
-- Using an appropriate [drag complexity](/API#etbdragcomplexity) setting, an accurate air density can be calculated based on the position of the projectile and the world environment.  
+- Using an appropriate [drag complexity](API#etbdragcomplexity) setting, an accurate air density can be calculated based on the position of the projectile and the world environment.  
 - The coefficient of drag is calculated based on the projectile velocity and shape.
 ## Integration
 #### Semi-implicit Euler
