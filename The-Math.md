@@ -24,7 +24,11 @@ Simplistically, the system of equations governing our projectile movement are:
 ```
   
 ```math
-\text{Where m is the mass of the projectile}\\
+\begin{array}{ c l }
+\text{Where:}\
+\text{m} & \text{is the mass of the projectile}&\\ 
+\hat{F}_{D}( v)&\text{ is the drag force}&
+\end{array}
 ```
 ## Drag
 Since this plugin aims to simulate the ballistics of high velocity projectiles, Reynolds numbers $\geq1000$ are assumed and as such Newton drag is used as opposed to the low-velocity case where Stoke's drag would be applicable.  
@@ -52,7 +56,7 @@ s & \text{is the speed relative to the fluid}
 \end{gather}
 ```
 Air density and the coefficient of drag are shown to be constant here for simplicity.
-- Using an appropriate [drag complexity](../API#etbdragcomplexity) setting, an accurate air density can be calculated based on the position of the projectile and the world environment.  
+- Using an appropriate [drag complexity](/API#etbdragcomplexity) setting, an accurate air density can be calculated based on the position of the projectile and the world environment.  
 - The coefficient of drag is calculated based on the projectile velocity and shape.
 ## Integration
 #### Semi-implicit Euler
