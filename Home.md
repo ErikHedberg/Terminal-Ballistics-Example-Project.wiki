@@ -1,7 +1,7 @@
 ![Icon248](https://user-images.githubusercontent.com/13501941/235820748-6e8cdca1-39d9-4826-bf88-950c143bd0bd.png)
 # Overview
 
-TerminalBallistics is a code-plugin for Unreal Engine that implements ballistic simulation in a user-friendly, configurable manner.
+[Terminal Ballistics](https://www.unrealengine.com/marketplace/en-US/product/db6020bf42c840a89c24968132f092a4/) is a code-plugin for Unreal Engine that implements ballistic simulation in a user-friendly, configurable manner.
 
 The aim of this plugin is to allow anyone to integrate complex and realistic ballistics into their project, regardless of skill level. From simple to use blueprint nodes to in depth functions, there's something for everyone, beginner or expert.  
 Choose from a set of built-in calibrated bullets or create your own using a simple to use data asset driven system with plenty of options to choose from.
