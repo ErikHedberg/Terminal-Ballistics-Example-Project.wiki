@@ -10,12 +10,12 @@ Choose from a set of built-in calibrated bullets or create your own using a simp
 ## Quick-Start
 ### Basic Requirements
 - Unreal Engine (5.0+)
-- A project using an engine version compatible with this plugin (5.0+)
+- *Optional:* A project using an engine version compatible with this plugin (5.0+)
   - If you do not already have one or wish to start fresh, you can download the example project for your preferred engine version from [here](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/wiki/Example-Project-Links).
 - The Terminal Ballistics plugin
 
 ### Installation
-Once you have your project, open it in the Unreal Engine Editor.
+Once you have a project ready, open it in the Unreal Engine Editor.
 1. Open the "Plugins" menu and enable the "Terminal Ballistics" plugin.
 2. Restart the editor.
 3. Open the "Project Settings" menu.
@@ -29,24 +29,29 @@ Once you have your project, open it in the Unreal Engine Editor.
 
 That's it, you're ready to go!
 
-A readthrough of the [plugin specific configuration settings](../wiki/Configuration#an-overview-of-configuration-settings) is highly recommended, and some useful console commands can be found [here](../wiki/Configuration#console-variables) as well.
+A readthrough of the [plugin configuration settings](../wiki/Configuration#plugin-configuration-settings) is highly recommended, and some useful console commands can be found [here](../wiki/Configuration#console-variables) as well.
 
 ______
 ### Terminal Ballistics Subsystem
-The Terminal Ballistics Subsystem is a tickable World Subsystem which shares the lifetime of the game world and exists only on the server.
-It is the hub through which you can add, remove, and fire both projectiles and bullets. Nearly all functions within are thread-safe.  
+The Terminal Ballistics Subsystem is a Tickable World Subsystem which shares the lifetime of the game world and exists on the server, client, or both depending on the value of the SimulationNetMode setting in the Terminal Ballistics configuration.
+This is the hub through which you can add, remove, and fire both projectiles and bullets. Nearly all functions within are thread-safe, unless otherwise specified.  
 The basic overview of the subsystem is this:
 - Projectiles and bullets can be added, where they will be assigned Ids
 - When directed, the subsystem will launch a projectile/bullet with the provided Id using the given launch parameters
-- If a projectile/bullet has finished simulating or the user wishes for it to be removed, it will be removed from the subsystem.
+- If a projectile/bullet has finished simulating or the user wishes for it to be removed, it will be removed from the subsystem and be deleted.
 
 There are two distinct types of simulated projectiles:
 - Projectile
   - Described by the "FProjectile" struct, this represents a simple projectile in the shape of a capsule.
 - Bullet
-  - The main focus of the plugin, these are intended to represent bullets and include properties relating to their ballistic performance such as their sectional density and ballistic coefficient.  
+  - The main focus of the plugin, these represent bullets and include properties relating to their ballistic performance such as their sectional density and ballistic coefficient.  
 Currently, only G1 and G7 ballistic coefficients are supported.  
-Though represented internally as "Bullet", "FBullet", or "BulletPointer", user defined bullets are stored as data assets of the type "UBulletDataAsset" in the content browser.
+Though represented internally as "Bullet", "FBullet", or "BulletPointer", user bullets are stored as data assets of the type "UBulletDataAsset" in the content browser.
+  - Internal bullet representations:
+    - Bullet: `struct TB::Bullets::Bullet`
+    - FBullet: Globally scoped Bullet type alias `typedef TB::Bullets::Bullet FBullet;`
+    - BulletPointer: Globally scoped type alias `typedef TSharedPtr<TB::Bullets::Bullet> BulletPointer;`
+    - BulletPointerUnique: Globally scoped type alias `typedef TUniquePtr<TB::Bullets::Bullet> BulletPointerUnique;`
 ______
 ### Adding and Firing Projectiles
 #### Method 1: Using the Blueprint Graph
@@ -70,54 +75,55 @@ Note: You may notice multiple versions of these nodes, one is a member of the su
 Relevant classes and includes:
 - `UTerminalBallisticsSubsystem` : `#include "Subsystems/TerminalBallisticsSubsystem.h"`
 - `UTerminalBallisticsStatics` : `#include "TerminalBallisticsStatics.h"`
-  - Provides some helper functions to easily and and fire a bullet/projectile in a single function call
+  - Provides some helper functions
 - `UBulletDataAsset` : `#include "BulletDataAsset.h"`
 - [`FTBProjectileFlightData`](../wiki/API#ftbprojectileflightdata) : `#include "TerminalBallisticsTypes.h`
 - [`FTBLaunchParams`](../wiki/API#ftblaunchparams) : `#include "TerminalBallisticsTypes.h"`
 ##### AddAndFire
 Here you have the option of using the static functions provided by `UTerminalBallisticsStatics` instead of directly accessing the subsystem. These functions will attempt to get the subsystem every call however, so keep that in mind.  
-For the Add/AddAndFire functions that return an int, this is the Id that was assigned to that bullet/projectile. If you plan on manually launching/removing the bullet/projectile, or want to keep track of it for when the "OnComplete" delegate is fired to identify the bullet/projectile that finished, then you should hold on to this.  
+For the Add/AddAndFire functions that return the Id that was assigned to that bullet/projectile. If you plan on manually launching/removing the bullet/projectile, or want to keep track of it for when the "OnComplete" delegate is fired to identify the bullet/projectile that finished, then you should hold on to this.  
 Using UTerminalBallisticsStatics:
 - `AddAndFireBullet`/`AddAndFireProjectile`: Does what it says on the tin. Adds a bullet or projectile to the subsystem and immediately fires it.
   - Signatures:
-    - `static void AddAndFireBullet(AActor* Owner, TSoftObjectPtr<UBulletDataAsset> Bullet, FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
-    - `static void AddAndFireProjectile(AActor* Owner, const FProjectile& Projectile, const FPhysMatProperties& ProjectilePhysicalProperties, FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
+    - `static void AddAndFireBullet(AActor* Owner, TSoftObjectPtr<UBulletDataAsset> Bullet, FTBLaunchParams& LaunchParams, const FTBProjectileId& Id, int32 DebugType = 0)`
+    - `static void AddAndFireProjectile(AActor* Owner, const FProjectile& Projectile, const FPhysMatProperties& ProjectilePhysicalProperties, FTBLaunchParams& LaunchParams, const FTBProjectileId& Id, int32 DebugType = 0)`
   - Example usage:
-    - `UTerminalBallisticsStatics::AddAndFireBullet(this, Bullet, LaunchParams);`
-    - `UTerminalBallisticsStatics::AddAndFireProjectile(this, Projectile, FPhysMatProperties::GetDefault(), LaunchParams);`
+    - `const FTBProjectileId Id = UTerminalBallisticsStatics::AddAndFireBullet(this, Bullet, LaunchParams, Id);`
+    - `const FTBProjectileId Id = UTerminalBallisticsStatics::AddAndFireProjectile(this, Projectile, FPhysMatProperties::GetDefault(), LaunchParams, Id);`  
+
+*Note: if you don't have an Id already, you can use `FTBProjectileId::CreateNew()` to generate one, or `FTBProjectileId::None`, which will have the subsystem generate one for you.*
 
 If you choose to reference the subsystem directly:
-- `int AddAndFireBullet(const UBulletDataAsset* BulletDataAsset, const FTBLaunchParams& LaunchParams, AActor* Owner = nullptr, int32 DebugType = 0)`
-- `int AddAndFireBullet(BulletPointer Bullet, const FTBLaunchParams& LaunchParams, AActor* Owner = nullptr, int32 DebugType = 0)`  
-- `int AddAndFireBullet(FTBBulletSimData& SimData, const FTBLaunchParams& LaunchParams, AActor* Owner = nullptr, int32 DebugType = 0)`
-- `int AddAndFireProjectile(FTBProjectileSimData& ProjectileSimData, const FTBLaunchParams& LaunchParams, AActor* Owner = nullptr, int32 DebugType = 0)`
+- `FTBProjectileId AddAndFireBullet(const UBulletDataAsset* BulletDataAsset, const FTBLaunchParams& LaunchParams, const FTBProjectileId& Id, AActor* Owner = nullptr, int32 DebugType = 0)`
+- `FTBProjectileId AddAndFireBullet(BulletPointer Bullet, const FTBLaunchParams& LaunchParams, AActor* Owner = nullptr, int32 DebugType = 0, const FTBProjectileId& Id = FTBProjectileId::None)`  
+- `FTBProjectileId AddAndFireBullet(FTBBulletSimData& SimData, const FTBLaunchParams& LaunchParams, AActor* Owner = nullptr, int32 DebugType = 0)`
+- `FTBProjectileId AddAndFireProjectile(FTBProjectileSimData& ProjectileSimData, const FTBLaunchParams& LaunchParams, const FTBProjectileId& Id, AActor* Owner = nullptr, int32 DebugType = 0)`
 
 You'll notice that when using the subsystem, "Owner" is optional. However, if you do not provide one in the function call then the Owner __must__ be present in the "LaunchParams" struct.
 ##### Adding, removing, and launching
-For this you will need to access the subsystem directly.  
-In most scenarios, "bHasId" should be ignored. It is used to signal to the subsystem that the provided bullet/projectile already has an Id and is set up with the default delegates.  
+For this you will need to access the subsystem directly.
 ###### Adding Bullets:
-- `int AddBullet(FTBBulletSimData& ToAdd, AActor* Owner = nullptr, const bool bHasId = false)`
-- `int AddBullet(BulletPointer Bullet, AActor* Owner = nullptr, const bool bHasId = false)`
-- `int AddBulletFromDataAsset(const UBulletDataAsset* BulletDataAsset, AActor* Owner, int32 DebugType = 0)`  
+- `FTBProjectileId AddBullet(FTBBulletSimData& ToAdd, AActor* Owner = nullptr)`
+- `FTBProjectileId AddBullet(BulletPointer Bullet, AActor* Owner = nullptr)`
+- `FTBProjectileId AddBulletFromDataAsset(const UBulletDataAsset* BulletDataAsset, AActor* Owner, int32 DebugType = 0)`  
 This is a helper function to allow you to pass in a bullet via it's data asset.  
 Note that "Owner" is __not__ optional in this case.
 ###### Adding Projectiles:
-- `int AddProjectile(FTBProjectileSimData& ToAdd, AActor* Owner = nullptr, const bool bHasId = false)`
-- `TArray<int> AddProjectiles(TArray<FTBProjectileSimData> ToAdd, AActor* Owner= nullptr)`  
+- `FTBProjectileId AddProjectile(FTBProjectileSimData& ToAdd, const FTBProjectileId& Id, AActor* Owner = nullptr)`
+- `TArray<FTBProjectileId> AddProjectiles(TArray<FTBProjectileSimData> ToAdd, TArray<FTBProjectileId>& Ids, AActor* Owner= nullptr)`  
 Same as the previous function, but this allows you to add multiple projectiles at once.
 
 ###### Removing:
 - `void RemoveBullet(FTBBulletSimData& ToRemove)`
-- `void RemoveBulletById(const int Id)`
+- `void RemoveBulletById(const FTBProjectileId& Id)`
 - `void RemoveProjectile(FTBProjectileSimData& ToRemove)`
-- `void RemoveProjectileById(const int Id)`
+- `void RemoveProjectileById(const FTBProjectileId& Id)`
 - `void RemoveProjectiles(TArray<FTBProjectileSimData> ToRemove)`
-- `void RemoveProjectilesById(TArray<int> ToRemove)`
+- `void RemoveProjectilesById(TArray<FTBProjectileId> ToRemove)`
 
 ###### Launching/Firing
-- `void FireBullet(const int Id, const FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
-- `void FireProjectile(const int Id, const FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
+- `void FireBullet(const FTBProjectileId& Id, const FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
+- `void FireProjectile(const FTBProjectileId& Id, const FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
 
 ______
 #### Advanced Usage: Callbacks
@@ -125,7 +131,7 @@ In addition to the previously mentioned functions and nodes, there are alternati
 Currently, you can provide delegates to listen for the following:
 - Completion  
 This is fired when a bullet/projectile has terminated simulation, and contains the following information:
-  - Id : int  
+  - Id : FTBProjectileId&  
 This is the Id of the bullet/projectile that has been terminated.
   - Results : TArray\<FPredictProjectilePathResult\>&  
 An array of "FPredictProjectilePathResult" structures, which provide information about each point along the simulation path, the objects hit, etc...
