@@ -3,6 +3,10 @@
 **Name**: tb.Ballistics.DrawImpactDebug  
 **Description**: When set to true, debug lines will be drawn to visualize the path of projectiles. Additionally, debug points will be rendered for impact and penetration. 
 
+**CVarBallisticsDebugDrawRealtime** : `bool`  
+**Name:** tb.Ballistics.RealtimeDebugDraw  
+**Description:** If true, ballistics debug drawing will be done in realtime. (CVarBallisticsDebugDraw must be true for this to take effect)
+
 **CVarPrintBallisticsDebugInfo** : `bool`  
 **Name**: tb.Ballistics.PrintBallisticsDebugInfo  
 **Description**: Whether or not to print ballistics debug info. Mostly relates to penetration.  
@@ -36,6 +40,10 @@ If bOverridePhysMats is set to true, then this table will be used as the primary
 **Description**: Whether or not to use the MaterialPropertiesTable as the primary source for material information.
 
 ## Ballistics
+
+**SimulationNetMode** : [`ETBSimTaskNetMode`](API#etbsimtasknetmode)  
+**Default Value:** `Server`  
+**Description:** Controls whether simulations can be run by the client, server, or both.  
 
 **ProjectileTraceChannel** : `TEnumAsByte<ECollisionChannel>`  
 **Default Value:** `ECC_GameTraceChannel1`  
