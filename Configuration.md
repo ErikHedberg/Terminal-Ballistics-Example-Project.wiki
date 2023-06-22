@@ -7,6 +7,12 @@
 **Name**: tb.Ballistics.PrintBallisticsDebugInfo  
 **Description**: Whether or not to print ballistics debug info. Mostly relates to penetration.  
 
+# Default Engine Configuration
+As part of the config files in this plugin, there are some settings that pertain to the engine which *should* be automatically added (but might not be).
+The main settings of concern are the "SurfaceTypes" which are rather tedious to enter by hand so they are included in the configuration.
+Along with those, there are collision settings to configure the "Projectile" trace channel and its interaction and collision responses to other objects. These settings can be found in the "BaseEngine.ini" file under the "Config" folder of the plugin. Additionally, they are available at the bottom of the page, [here](#baseengineini).  
+If you wish to enter these manually, they should be placed inside the "DefaultEngine.ini" config file in your project.
+
 # An Overview of Configuration Settings
 
 ## Physical Materials
@@ -110,3 +116,56 @@ If bOverridePhysMats is set to true, then this table will be used as the primary
 
 **EnvironmentData** : [`FEnvironmentData`](API#fenvironmentdata)  
 **Description**: Default world environment information.
+
+
+
+
+
+
+# BaseEngine.ini
+```
+[/Script/Engine.CollisionProfile]
+```
+```
++DefaultChannelResponses=(Channel=ECC_GameTraceChannel10,DefaultResponse=ECR_Block,bTraceType=False,bStaticObject=False,Name="Projectile")
++EditProfiles=(Name="NoCollision",CustomResponses=((Channel="Projectile",Response=ECR_Ignore)))
++EditProfiles=(Name="Trigger",CustomResponses=((Channel="Projectile",Response=ECR_Ignore)))
++EditProfiles=(Name="OverlapAll",CustomResponses=((Channel="Projectile",Response=ECR_Ignore)))
++EditProfiles=(Name="OverlapAllDynamic",CustomResponses=((Channel="Projectile",Response=ECR_Ignore)))
++EditProfiles=(Name="UI",CustomResponses=((Channel="Projectile",Response=ECR_Ignore)))
+```
+------
+```
+[/Script/Engine.PhysicsSettings]
+```
+```
++PhysicalSurfaces=(Type=SurfaceType1,Name="Acrylic")
++PhysicalSurfaces=(Type=SurfaceType2,Name="Aluminum")
++PhysicalSurfaces=(Type=SurfaceType3,Name="Asphalt")
++PhysicalSurfaces=(Type=SurfaceType4,Name="Bone")
++PhysicalSurfaces=(Type=SurfaceType5,Name="Brass")
++PhysicalSurfaces=(Type=SurfaceType6,Name="Brick")
++PhysicalSurfaces=(Type=SurfaceType7,Name="CarbonFiber")
++PhysicalSurfaces=(Type=SurfaceType8,Name="CastIron")
++PhysicalSurfaces=(Type=SurfaceType9,Name="Ceramic")
++PhysicalSurfaces=(Type=SurfaceType10,Name="Concrete")
++PhysicalSurfaces=(Type=SurfaceType11,Name="Copper")
++PhysicalSurfaces=(Type=SurfaceType12,Name="Drywall")
++PhysicalSurfaces=(Type=SurfaceType13,Name="Flesh")
++PhysicalSurfaces=(Type=SurfaceType14,Name="Glass")
++PhysicalSurfaces=(Type=SurfaceType15,Name="HardenedSteel")
++PhysicalSurfaces=(Type=SurfaceType16,Name="HardPlastic")
++PhysicalSurfaces=(Type=SurfaceType17,Name="Hardwood")
++PhysicalSurfaces=(Type=SurfaceType18,Name="Ice")
++PhysicalSurfaces=(Type=SurfaceType19,Name="Kevlar")
++PhysicalSurfaces=(Type=SurfaceType20,Name="Lead")
++PhysicalSurfaces=(Type=SurfaceType21,Name="Limestone")
++PhysicalSurfaces=(Type=SurfaceType22,Name="Paper")
++PhysicalSurfaces=(Type=SurfaceType23,Name="Plastic")
++PhysicalSurfaces=(Type=SurfaceType24,Name="Polystyrene")
++PhysicalSurfaces=(Type=SurfaceType25,Name="Rubber")
++PhysicalSurfaces=(Type=SurfaceType26,Name="Softwood")
++PhysicalSurfaces=(Type=SurfaceType27,Name="Steel")
++PhysicalSurfaces=(Type=SurfaceType28,Name="Titanium")
++PhysicalSurfaces=(Type=SurfaceType29,Name="TungstenCarbide")
+```
