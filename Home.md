@@ -19,7 +19,7 @@ Once you have your project, open it in the Unreal Engine Editor.
 1. Open the "Plugins" menu and enable the "Terminal Ballistics" plugin.
 2. Restart the editor.
 3. Navigate to the "Terminal Ballistics" section in the "Project Settings" menu.
-   - Ensure settings are configured to your preferences. Primarily focus on "Surface Types" and "Projectile Trace Channel". See [Configuration](../wiki/Configuration#an-overview-of-configuration-settings) for more information.
+   - Ensure settings are configured to your preferences. Primarily focus on "Surface Types" and "Projectile Trace Channel". See [Configuration](../wiki/Configuration#default-engine-configuration) for more information.
 
 That's it, you're ready to go!
 
