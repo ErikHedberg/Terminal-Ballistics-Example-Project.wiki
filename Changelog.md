@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.23 (**Update pending**)
+
+- Added client-side simulation options
+- Changed projectile Ids to be GUIDs which will help facilitate synchronization of projectiles between the client and server.
+- Added FPhysMatRegistry and FTBPhysMatMapping, which allow for easier and more robust setup of mappings between gameplay tags, physical material assets, surface types, and FPhysMatProperties.
+- Further improved detection of surface types
+
 ## v1.0.22
 
 - Started work on more bullets
