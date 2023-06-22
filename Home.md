@@ -18,12 +18,21 @@ Choose from a set of built-in calibrated bullets or create your own using a simp
 Once you have your project, open it in the Unreal Engine Editor.
 1. Open the "Plugins" menu and enable the "Terminal Ballistics" plugin.
 2. Restart the editor.
-3. Navigate to the "Terminal Ballistics" section in the "Project Settings" menu.
-   - Ensure settings are configured to your preferences. Primarily focus on "Surface Types" and "Projectile Trace Channel". See [Configuration](../wiki/Configuration#default-engine-configuration) for more information.
+3. Open the "Project Settings" menu.
+  - Check the engine configuration
+    - Navigate to the "Collision" section and ensure all surface types are set up properly.
+    - Navigate to the "Physics" section and ensure the "Projectile" trace channel is configured so that bullets interact correctly with other objects.
+    - See [Default Engine Configuration](../wiki/Configuration#default-engine-configuration) for more information.
+  - Finally, navigate to the "Terminal Ballistics" section, which contains the plugin specific configuration settings.
+    - Ensure settings are configured to your preferences and that surfaces are mapped correctly.
+    - See [Configuration](../wiki/Configuration#an-overview-of-plugin-configuration-settings) for more information.
+3. Navigate to the "Collision" and "Physics" sections in the "Project Settings" menu.
+   - Ensure settings are configured to your preferences. Primarily focus on "Surface Types" and "Projectile Trace Channel". 
+4. Navig
 
 That's it, you're ready to go!
 
-A readthrough of the [configuration settings](../wiki/Configuration#an-overview-of-configuration-settings) is highly recommended, and some useful console commands can be found [here](../wiki/Configuration#console-variables) as well.
+A readthrough of the [plugin specific configuration settings](../wiki/Configuration#an-overview-of-configuration-settings) is highly recommended, and some useful console commands can be found [here](../wiki/Configuration#console-variables) as well.
 
 ______
 ### Terminal Ballistics Subsystem
