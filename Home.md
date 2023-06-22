@@ -25,10 +25,7 @@ Once you have your project, open it in the Unreal Engine Editor.
     - See [Default Engine Configuration](../wiki/Configuration#default-engine-configuration) for more information.
   - Finally, navigate to the "Terminal Ballistics" section, which contains the plugin specific configuration settings.
     - Ensure settings are configured to your preferences and that surfaces are mapped correctly.
-    - See [Configuration](../wiki/Configuration#an-overview-of-plugin-configuration-settings) for more information.
-3. Navigate to the "Collision" and "Physics" sections in the "Project Settings" menu.
-   - Ensure settings are configured to your preferences. Primarily focus on "Surface Types" and "Projectile Trace Channel". 
-4. Navig
+    - See [Plugin Configuration Settings](../wiki/Configuration#plugin-configuration-settings) for more information.
 
 That's it, you're ready to go!
 
