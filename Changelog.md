@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.0.24 (Update pending)
+## v1.0.24
 
 - Added client-side simulation options
 - Changed projectile Ids to be GUIDs which will help facilitate synchronization of projectiles between the client and server.
