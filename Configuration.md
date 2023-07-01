@@ -130,7 +130,7 @@ If bOverridePhysMats is set to true, then this table will be used as the primary
 
 
 # Configuration file settings
-## DefaultEngine.ini
+## BaseEngine.ini
 
 ```
 [/Script/Engine.CollisionProfile]
@@ -178,7 +178,7 @@ If bOverridePhysMats is set to true, then this table will be used as the primary
 +PhysicalSurfaces=(Type=SurfaceType28,Name="Titanium")
 +PhysicalSurfaces=(Type=SurfaceType29,Name="TungstenCarbide")
 ```
-## DefaultGame.ini
+## DefaultTerminalBallistics.ini
 `[/Script/TerminalBallistics.TBConfiguration]`
 ```
 DefaultPhysicalMaterial="PhysMat.Concrete"
