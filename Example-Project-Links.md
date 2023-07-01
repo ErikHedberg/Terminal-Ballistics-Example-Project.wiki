@@ -1,4 +1,4 @@
-# Version 1.0.24 (Update pending)
+# Version 1.0.24
 | Engine Version | Link |
 |----------------|------|
 | 5.0 | [v1.0.24 \(5.0\)](../releases/tag/v1.0.24-(5.0)) |
