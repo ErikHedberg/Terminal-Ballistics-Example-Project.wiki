@@ -24,4 +24,3 @@
 
 # Misc
 - [ ] Visual representation of bullets and projectiles. (Likely using a niagara system)
-- [x] Option for client-side simulation
