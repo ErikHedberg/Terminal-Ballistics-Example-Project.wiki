@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.25
+- Fixed packaging errors.
+- Reduced chances of simply object penetrations being split into two events.
+- Renamed structs to avoid name collisions.
+- Added utility for distributing points on a sphere. (Used for the grenade example)
+- Improved projectile thread cleanup.
+
 ## v1.0.24
 
 - Added client-side simulation options
