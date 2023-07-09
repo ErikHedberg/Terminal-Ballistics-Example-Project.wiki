@@ -46,12 +46,11 @@ There are two distinct types of simulated projectiles:
 - Bullet
   - The main focus of the plugin, these represent bullets and include properties relating to their ballistic performance such as their sectional density and ballistic coefficient.  
 Currently, only G1 and G7 ballistic coefficients are supported.  
-Though represented internally as "Bullet", "FBullet", or "BulletPointer", user bullets are stored as data assets of the type "UBulletDataAsset" in the content browser.
+Bullets are stored as data assets of the type "UBulletDataAsset" in the content browser.
   - Internal bullet representations:
-    - Bullet: `struct TB::Bullets::Bullet`
-    - FBullet: Globally scoped Bullet type alias `typedef TB::Bullets::Bullet FBullet;`
-    - BulletPointer: Globally scoped type alias `typedef TSharedPtr<TB::Bullets::Bullet> BulletPointer;`
-    - BulletPointerUnique: Globally scoped type alias `typedef TUniquePtr<TB::Bullets::Bullet> BulletPointerUnique;`
+    - FBullet: The actual bullet struct.
+    - BulletPointer: Globally scoped type alias `typedef TSharedPtr<FBullet> BulletPointer;`
+    - BulletPointerUnique: Globally scoped type alias `typedef TUniquePtr<FBullet> BulletPointerUnique;`
 ______
 ### Adding and Firing Projectiles
 #### Method 1: Using the Blueprint Graph
