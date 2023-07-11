@@ -88,6 +88,7 @@ Though both are implemented, Velocity-Verlet is currently used over the Semi-Imp
 
 # Misc
 ## Example grenade shrapnel distribution
+#### Fibonacci Lattice
 ```math
 \begin{gather*}
 \begin{array}{ c c l }
