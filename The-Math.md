@@ -84,3 +84,58 @@ g(t, v) = \dot{v}(t)\\
 ```
 
 Though both are implemented, Velocity-Verlet is currently used over the Semi-Implicit Euler method due to it's higher accuracy, lower error, and lower drift for a similar computational price.
+
+
+# Misc
+## Example grenade shrapnel distribution
+```math
+\begin{gather*}
+\begin{array}{ c c l }
+\alpha  & = & \sum\limits _{n=0}^{N-1}\cos^{-1}\left( 1\ -\ 2\frac{n\ +\ 0.5}{N}\right)\\
+\beta  & = & \sum\limits _{n=0}^{N-1} 2\pi \frac{n}{\varphi }\\
+ &  & \\
+\text{Distribution} & = & \begin{bmatrix}
+\cos \theta \ \cdot \ \sin \phi \\
+\sin \theta \ \cdot \ \sin \pi \\
+\cos \phi 
+\end{bmatrix}
+\end{array}\\
+\\
+\end{gather*}
+```
+#### Offset Fibonacci Lattice
+```math
+\begin{gather*}
+\begin{aligned}
+\varepsilon  & = & \begin{cases}
+214 & N\geq 600000\\
+75 & N\geq 400000\\
+27 & N\geq 11000\\
+10 & N\geq 890\\
+3+\frac{1}{3} & N\geq 177\\
+1+\frac{1}{3} & N\geq 24\\
+\frac{1}{3} & 
+\end{cases}
+\end{aligned} \ \ \ \ \ \begin{array}{ c c l }
+\alpha  & = & \sum\limits _{n=0}^{N-1}\cos^{-1}\left( 1\ -\ 2\frac{n+\varepsilon }{N-1+2\cdot \varepsilon }\right)\\
+\beta  & = & \sum\limits _{n=0}^{N-1} 2\pi \frac{n}{\varphi }
+\end{array}\\
+\\
+\begin{array}{ c c l }
+\text{Distribution} & = & \begin{bmatrix}
+\cos \theta \ \cdot \ \sin \phi \\
+\sin \theta \ \cdot \ \sin \pi \\
+\cos \phi 
+\end{bmatrix}
+\end{array}
+\end{gather*}
+```  
+  
+The packing of the Fibonnaci Lattice and the Offset Fibonnaci Lattices are as follows:
+```math
+\begin{array}{ l l c l }
+\delta _{\text{Standard}} & = & 3.09 & \{N\ |\ N\in \mathbb{Z}\}\\
+\delta _{\text{Offset}} & = & 3.13-3.35 & \{N\ |\ 10\leq N\leq 50000\ \}
+\end{array}
+```
+As such, the Offset Fibonacci Lattice is used since it provides better and more consistent sphere coverage.
