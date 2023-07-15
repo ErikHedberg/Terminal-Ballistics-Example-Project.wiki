@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.4
+- Completely reworked material lookup and customization system
+- Added deterministic ricochets.
+- Added per-material ricochet properties
+- Simplified setup
+- Adjusted penetration calculations
+
 ## v1.0.25
 - Fixed packaging errors.
 - Reduced chances of simply object penetrations being split into two events.
