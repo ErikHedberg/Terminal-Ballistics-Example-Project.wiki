@@ -26,18 +26,7 @@ If you wish to enter these manually, they should be placed inside the "DefaultEn
 **Description**: The fallback material tag to be used when the physical material cannot be determined from a hit result.  
 Though stored as an FName, this really points to a gameplay tag.
 
-**PhysicalMaterialMappings** : [`FTBPhysicalSurfaceMappings`](API#ftbphysicalsurfacemappings)  
-**Description**: Contains the mappings between material names, surface types, gameplay tags, and physical materials. This does not apply to custom data tables.
-
-**MaterialPropertiesTable** : `TSoftObjectPtr<UDataTable>`  
-**Default Value:** `/TerminalBallistics/Data/MaterialPropertyTable.MaterialPropertyTable`  
-**Description**: Data table containing various materials and their properties.  
-This is used as a fallback when a material cannot be determined from the built-in table.  
-If bOverridePhysMats is set to true, then this table will be used as the primary means of material lookup. (This is slower)
-
-**bOverridePhysMats** : `bool`  
-**Default Value:** `false`  
-**Description**: Whether or not to use the MaterialPropertiesTable as the primary source for material information.
+*WIP*
 
 ## Ballistics
 
