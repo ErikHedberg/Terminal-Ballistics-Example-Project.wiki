@@ -245,6 +245,7 @@ Attributes:
 | TArray\<EObjectTypeQuery\> | ObjectTypes | [DefaultCollisionQueryTypes](../API) | - |
 | TEnumAsByte\<ECollisionChannel\> | TraceChannel | ECC_GameTraceChannel10 | TraceChannel to use when checking for collision. |
 | uint8 | IgnoreOwner | true | Whether or not to ignore the "Owner" actor. |
+| uint8 | AddToOwnerVelocity | true | When true, the velocity of the projectile will be added to the velocity of the owning actor. |
 | TObjectPtr\<AActor\> | Owner | - | The "owner" of this projectile. |
 
 - WithNetSerializer : true
