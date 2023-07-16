@@ -1,5 +1,26 @@
 # Changelog
 
+## v1.0.41 (Pending approval)
+- Various bugfixes
+- Various QoL functions added to PhysMatManager
+- Added external linkage to some structs that were missing it.
+
+**Bugfixes**
+- Changed thread pool cleanup to kill active projectiles before removing them.
+- Fixed crash where a physical material asset was checked for validity during a GC sweep or autosave. (What are the odds?)
+- Fixed crash when a component's FBodyInstance was accessed while the game was shutting down.
+- Fixed crash during game shutdown when the task graph thread dispatches all remaining tasks, where any of my delegate tasks would no longer be valid.
+
+**QoL**
+- PhysMatManager
+  - Added "Contains" functions for gameplay tags, surface types, and physical material assets.
+  - Added getter that accepts a physical material asset. `GetFromPhysicalMaterial(UPhysicalMaterial*, bool&) const`
+  - Added function to get the FGameplayTag associated with an FPhysMatPropertiesStruct. (Not strictly necessary, since FPhysMatProperties already contains one)
+  - Added getter to retrieve the physical material asset associated with an FPhysMatProperties struct. `GetPhysicalMaterialForPhysMat(const FPhysMatProperties&) const`
+  - Added getter for the FGameplayTag-FPhysMatProperties map.
+
+ 
+
 ## v1.0.4
 - Completely reworked material lookup and customization system
 - Added deterministic ricochets.
