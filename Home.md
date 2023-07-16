@@ -7,6 +7,8 @@ The aim of this plugin is to allow anyone to integrate complex and realistic bal
 Choose from a set of built-in calibrated bullets or create your own using a simple to use data asset driven system with plenty of options to choose from.
 
 
+
+*Current material penetration calculations are based primarily on material fracture and yield failure. The current system may yield unexpected results with objects greater than 20cm in thickness.*
 ## Quick-Start
 ### Basic Requirements
 - Unreal Engine (5.0+)
