@@ -55,6 +55,16 @@ Bullets are stored as data assets of the type "UBulletDataAsset" in the content 
     - BulletPointerUnique: Globally scoped type alias `typedef TUniquePtr<FBullet> BulletPointerUnique;`
 ______
 ### Adding and Firing Projectiles
+#### Launch Params
+When you want to actually fire or "launch" a bullet/projectile, you'll need to tell it where to go. That's what the [LaunchParams](API#ftblaunchparams) struct is for.
+![FTBLaunchParams](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/d6348c90-256f-497f-b745-d236420f19f2)  
+I won't cover all of the details here as they are listed in the API page linked above, but here are some of the important ones.
+
+**<ins>Projectile Speed:</ins> (m/s)** This is how fast the projectile will be travelling when it is launched. Keep in mind that this value is in m/s, while unreal has the centimeter as its unit. You can easily convert cm/s to m/s by diving the speed value by 100.  
+**<ins>Effective Range:</ins> (meters)** Roughly how far you expect your projectile to be able to travel. This value is multiplied by 3 for the simulation just to be on the safe side.  
+**<ins>Fire Location:</ins>** Where the projectile should be launched from. This should be given in world-space coordinates, no unit conversions required.  
+**<ins>Fire Direction:</ins>** The direction that the projectile should be launched in. 
+
 #### Method 1: Using the Blueprint Graph
 _Most nodes will require an actor to serve as the projectile's "owner", so be sure that you can provide one._  
 To add a bullet or projectile, simple use the "Add Bullet" or "Add Projectile" nodes respectively.
@@ -65,7 +75,7 @@ To remove a bullet/projectile from the subsystem, simply pass in the appropriate
 Launching is almost identical, but you will also need to provide additional information about where to launch from, the launch velocity, etc...
 
 If you would like to immediately launch a bullet/projectile instead of adding it and then launching it at some later point in time, you can make use of the "Add And Fire Bullet" or "Add And Fire Projectile" nodes.  
-![AddAndFireBullet](https://user-images.githubusercontent.com/13501941/235821001-386dd127-4677-4e5d-80fb-7101ca0e997a.png)
+![AddAndFire Nodes](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/5e221f85-3d09-428c-a259-f1432304e414)
 
 ##### Adding in bulk
 Adding and launching multiple projectiles at once can be achieved using the "Add Projectiles" node and the "Add And Fire Projectiles node. This works exactly the same as the previous examples, however these functions take in __arrays__ of information as parameters.  
@@ -101,6 +111,7 @@ If you choose to reference the subsystem directly:
 - `FTBProjectileId AddAndFireProjectile(FTBProjectileSimData& ProjectileSimData, const FTBLaunchParams& LaunchParams, const FTBProjectileId& Id, AActor* Owner = nullptr, int32 DebugType = 0)`
 
 You'll notice that when using the subsystem, "Owner" is optional. However, if you do not provide one in the function call then the Owner __must__ be present in the "LaunchParams" struct.
+
 ##### Adding, removing, and launching
 For this you will need to access the subsystem directly.
 ###### Adding Bullets:
@@ -124,7 +135,7 @@ Same as the previous function, but this allows you to add multiple projectiles a
 
 ###### Launching/Firing
 - `void FireBullet(const FTBProjectileId& Id, const FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
-- `void FireProjectile(const FTBProjectileId& Id, const FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
+- `void FireProjectile(const FTBProjectileId& Id, const FTBLaunchParams& LaunchParams, int32 DebugType = 0)` 
 
 ______
 #### Advanced Usage: Callbacks
@@ -151,8 +162,9 @@ This is similar to the impact event, and also returns the same impact struct, bu
 In addition to the above, you can also use the "WithUpdate" variations to add a delegate that will be called every time the bullet/projectile has updated it's position. Keep in mind that this can be called multiple times per tick and may have performance drawbacks if used improperly.  
 The update event has an "FTBProjectileFlightData" struct which contains the current position of the bullet/projectile along with it's velocity and acceleration in meters per second.
 
-If you are using C++, you can instead pass a TFunction to be called on update with the following signature:
-`void Foo(const FTBProjectileFlightData&)`  
+![AddAndFire Callback Nodes](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/59b004ef-5242-448b-a157-4cd48dd28a92)  
+
+If you are using C++, you can pass in delegates like in the blueprint version, but you also have the option to pass a TFunction which will be called as well.
 Some examples:
 ```cpp
 // Using a lambda function:
@@ -178,7 +190,10 @@ Subsystem->AddAndFireBulletWithUpdate(Bullet, LaunchParams, &OnUpdateFunction);
 To determine what to do when a bullet hits an object, it needs some way to figure out the material properties of that object.  
 #### Physical Materials
 Primarily, this done through the assignment of a PhysicalMaterial to the object, which can be assigned to the materials it is using. It can also be manually overridden per object through the "Physical Material Override" property for the component.
+However, keep in mind that gameplay tags take precedence over physical materials.
 #### Gameplay Tags
 Alternatively, if your object implements the "IGameplayTagAssetInterface", you can assign it's material using a gameplay tag.  
-Material gameplay tags should have a parent of "PhysMat" (ex: "PhysMat.Concrete"), and are associated with a PhysicalMaterial asset and surface type in the configuration settings under "PhysicalMaterialMappings".
-However, keep in mind that gameplay tags take precedence over physical materials.
+Material gameplay tags should have a parent of "PhysMat" (ex: "PhysMat.Concrete").
+#### Configuration
+Of course, all of this is configurable through the plugin configuration.  
+To add, remove, or modify materials, you can refer to the "PhysMats" array in the plugin configuration. This contains all of the material properties, their gameplay tags, and optionally the physical material asset that can be associated with them.  
