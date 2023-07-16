@@ -196,4 +196,8 @@ Alternatively, if your object implements the "IGameplayTagAssetInterface", you c
 Material gameplay tags should have a parent of "PhysMat" (ex: "PhysMat.Concrete").
 #### Configuration
 Of course, all of this is configurable through the plugin configuration.  
-To add, remove, or modify materials, you can refer to the "PhysMats" array in the plugin configuration. This contains all of the material properties, their gameplay tags, and optionally the physical material asset that can be associated with them.  
+To add, remove, or modify materials, you can refer to the "Materials" array in the plugin configuration. This contains all of the material properties, their gameplay tags, and optionally the physical material asset that can be associated with them.  
+
+![Materials Settings](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/6cbcaef1-a559-4733-a039-0ad0559b0a69)  
+These materials are added to the `UTBPhysMatManager` singleton class, which is responsible for coordinating the link between materials, surfaces, tags, and physical materials.  
+In addition, you can also select data tables containing more material mappings which will be loaded into the PhysMatManager alongside those in the configuration array. This can be done through the "Additional Data Tables To Load" setting.
