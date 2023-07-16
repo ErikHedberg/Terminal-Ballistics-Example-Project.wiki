@@ -56,14 +56,15 @@ Bullets are stored as data assets of the type "UBulletDataAsset" in the content 
 ______
 ### Adding and Firing Projectiles
 #### Launch Params
-When you want to actually fire or "launch" a bullet/projectile, you'll need to tell it where to go. That's what the [LaunchParams](API#ftblaunchparams) struct is for.
+When you want to actually fire or "launch" a bullet/projectile, you'll need to tell it where to go. That's what the [LaunchParams](API#ftblaunchparams) struct is for.  
+
 ![FTBLaunchParams](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/d6348c90-256f-497f-b745-d236420f19f2)  
 I won't cover all of the details here as they are listed in the API page linked above, but here are some of the important ones.
 
-**<ins>Projectile Speed:</ins> (m/s)** This is how fast the projectile will be travelling when it is launched. Keep in mind that this value is in m/s, while unreal has the centimeter as its unit. You can easily convert cm/s to m/s by diving the speed value by 100.  
-**<ins>Effective Range:</ins> (meters)** Roughly how far you expect your projectile to be able to travel. This value is multiplied by 3 for the simulation just to be on the safe side.  
-**<ins>Fire Location:</ins>** Where the projectile should be launched from. This should be given in world-space coordinates, no unit conversions required.  
-**<ins>Fire Direction:</ins>** The direction that the projectile should be launched in. 
+- **<ins>Projectile Speed:</ins> (m/s)** This is how fast the projectile will be travelling when it is launched. Keep in mind that this value is in m/s, while unreal has the centimeter as its unit. You can easily convert cm/s to m/s by diving the speed value by 100.  
+- **<ins>Effective Range:</ins> (meters)** Roughly how far you expect your projectile to be able to travel. This value is multiplied by 3 for the simulation just to be on the safe side.  
+- **<ins>Fire Location:</ins>** Where the projectile should be launched from. This should be given in world-space coordinates, no unit conversions required.  
+- **<ins>Fire Direction:</ins>** The direction that the projectile should be launched in. 
 
 #### Method 1: Using the Blueprint Graph
 _Most nodes will require an actor to serve as the projectile's "owner", so be sure that you can provide one._  
