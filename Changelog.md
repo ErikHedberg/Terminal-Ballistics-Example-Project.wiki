@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.0.41 (Pending approval)
+## v1.0.41)
 - Various bugfixes
 - Various QoL functions added to PhysMatManager
 - Added external linkage to some structs that were missing it.
