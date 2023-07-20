@@ -93,7 +93,7 @@ Relevant classes and includes:
 - [`FTBLaunchParams`](../wiki/API#ftblaunchparams) : `#include "TerminalBallisticsTypes.h"`
 ##### AddAndFire
 Here you have the option of using the static functions provided by `UTerminalBallisticsStatics` instead of directly accessing the subsystem. These functions will attempt to get the subsystem every call however, so keep that in mind.  
-For the Add/AddAndFire functions that return the Id that was assigned to that bullet/projectile. If you plan on manually launching/removing the bullet/projectile, or want to keep track of it for when the "OnComplete" delegate is fired to identify the bullet/projectile that finished, then you should hold on to this.  
+The Add/AddAndFire functions will return the Id that was assigned to that bullet/projectile. If you plan on manually launching/removing the bullet/projectile, or want to keep track of it for when delegates are fired to identify the bullet/projectile that caused that event, then you should hold on to this.  
 Using UTerminalBallisticsStatics:
 - `AddAndFireBullet`/`AddAndFireProjectile`: Does what it says on the tin. Adds a bullet or projectile to the subsystem and immediately fires it.
   - Signatures:
