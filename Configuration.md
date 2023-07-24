@@ -15,7 +15,7 @@
 As part of the config files in this plugin, there are some settings that pertain to the engine which *should* be automatically added (but might not be).
 The main settings of concern are the "SurfaceTypes" which are rather tedious to enter by hand so they are included in the configuration.
 Along with those, there are collision settings to configure the "Projectile" trace channel and its interaction and collision responses to other objects. These settings can be found in the "BaseEngine.ini" file under the "Config" folder of the plugin. Additionally, they are available at the bottom of the page, [here](#baseengineini).  
-If you wish to enter these manually, they should be placed inside the "DefaultEngine.ini" config file in your project.
+If you enter these manually, they should be placed inside the "DefaultEngine.ini" config file in your project.
 
 # Plugin Configuration Settings
 
