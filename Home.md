@@ -50,9 +50,9 @@ There are two distinct types of simulated projectiles:
 Currently, only G1 and G7 ballistic coefficients are supported.  
 Bullets are stored as data assets of the type "UBulletDataAsset" in the content browser.
   - Internal bullet representations:
-    - FBullet: The actual bullet struct.
-    - BulletPointer: Globally scoped type alias `typedef TSharedPtr<FBullet> BulletPointer;`
-    - BulletPointerUnique: Globally scoped type alias `typedef TUniquePtr<FBullet> BulletPointerUnique;`
+    - FTBBullet: The actual bullet struct.
+    - BulletPointer: Globally scoped type alias `typedef TSharedPtr<FTBBullet> BulletPointer;`
+    - BulletPointerUnique: Globally scoped type alias `typedef TUniquePtr<FBTBullet> BulletPointerUnique;`
 ______
 ### Adding and Firing Projectiles
 #### Launch Params
