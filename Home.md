@@ -8,7 +8,7 @@ Choose from a set of built-in calibrated bullets or create your own using a simp
 
 
 
-*Current material penetration calculations are based primarily on material fracture and yield failure. The current system may yield unexpected results with objects greater than 20cm in thickness.*
+*Current material penetration calculations are based primarily on material fracture and yield failure. The current system may yield unexpected results with objects greater than 20cm in thickness or low Young's Moduli*
 ## Quick-Start
 ### Basic Requirements
 - Unreal Engine (5.0+)
