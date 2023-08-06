@@ -1,5 +1,40 @@
 # Changelog
 
+## v1.0.44
+- Added two new variations of 5.56x45. M855A1 EPR and M856 (Tracer)*
+- Changed default 5.56x45 bullet to be the modern and more widely used M855A1. It was previously M855 Ball.
+- Updated bullet ricochet criteria to be slightly more lenient.
+- Added safeguards to prevent cases where nullptrs were included in delegate broadcasts due to the structs being GCed while waiting for the task graph to execute them. Though this does not prevent bad data from being sent for some impacts and injury events, it does prevent them from causing a crash due to blueprint not checking for nullptrs. Note: During a test where 500 bullets were fired per frame at a target for 1 hour, ~0.5% of the resulting injury events contained bad data. In these cases, a property called "bIsValid" will be set to false.
+- Added an option to ignore impact/injury events where the data would be invalid. This is true by default.
+- Renamed some data types to prevent name collisions.
+- Moved physical material class into the `PhysMatManager/PhysMatManager.h` file.
+- Added "StrainRateFactor" material property.
+
+**New data type names**
+- `UPhysicalMaterialWithTags` has been renamed to `UTBPhysicalMaterialWithTags`
+- `FProjectile` has been renamed to `FTBProjectile`
+- `FProjectileInjuryParams` has been renamed to `FTBProjectileInjuryParams`
+- `FProjectilePhysicalProperties` has been renamed to `FTBProjectilePhysicalProperties`
+- `FBulletPhysicalProperties` has been renamed to `FTBBulletPhysicalProperties`
+
+*Tracer not functional yet.
+
+## v1.0.43
+- A few more penetration tweaks
+- Started work on fluid penetration
+- Added external linkage to functions in the "DistributePointsOnSphere" namespace and some others. This should fix the blueprint function libraries being unable to access those functions when the plugin is imported.
+
+## v1.0.42
+- Penetration adjustments
+- Removal of unused delegates from the engine subsystem
+- Extra safeguards to prevent end of PIE session crashes
+- Added the [gcem](https://github.com/kthohr/gcem) library for some improved compile-time calculations.
+- Started cleanup of dependencies, ensured compliance with IWYU methodology.
+- Switched wind data collection method to use the native functions used by SpeedTree and others.
+- Added "WindSpeedMultiplier" property to configuration. This allows for custom scaling of wind.
+- Improved surface property detection algorithm.
+- Improved thread cleanup
+
 ## v1.0.41
 - Various bugfixes
 - Various QoL functions added to PhysMatManager
