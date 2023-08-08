@@ -1,5 +1,7 @@
 # Changelog
 
+<ins>Current Version: v1.0.44</ins>
+
 ## v1.0.44
 - Added two new variations of 5.56x45. M855A1 EPR and M856 (Tracer)*
 - Changed default 5.56x45 bullet to be the modern and more widely used M855A1. It was previously M855 Ball.
