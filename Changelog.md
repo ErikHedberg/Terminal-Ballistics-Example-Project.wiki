@@ -1,6 +1,6 @@
 # Changelog
 
-<ins>Current Version: v1.0.44</ins>
+<ins>Latest Version: v1.0.44</ins>
 
 ## v1.0.44
 - Added two new variations of 5.56x45. M855A1 EPR and M856 (Tracer)*
