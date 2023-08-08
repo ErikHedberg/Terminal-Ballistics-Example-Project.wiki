@@ -1,3 +1,5 @@
+<ins>Current Version: v1.0.44</ins>
+
 # Version 1.0.4x
 | Engine Version | Link |
 |----------------|------|
