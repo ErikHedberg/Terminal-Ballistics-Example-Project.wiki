@@ -19,4 +19,4 @@
  - [ ] Refined bullet deformation calculations
 
 # Misc
-- [ ] Visual representation of bullets and projectiles. (Likely using a niagara system) **\*Priority\***
+- [x] Visual representation of bullets and projectiles. (Likely using a niagara system) **\*Priority\***
