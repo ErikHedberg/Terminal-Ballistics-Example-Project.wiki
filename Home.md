@@ -157,7 +157,7 @@ Triggered when the bullet/projectile hits an object that meets any of the follow
   - The hit component has the "HitZone" gameplay tag.
   - The hit actor is a pawn.
   - The hit component has either the "Flesh" or "Bone" tag. (These are not gameplay tags, just normal tags)
-  - The surface type of the hit component is either flesh or bone.
+  - The surface type of the hit component is either flesh or bone.  
 This is similar to the impact event, and also returns the same impact struct, but also includes information about the injury in the form of an "FProjectileInjuryParams" struct. You can find more information on the contents of the "FProjectileInjuryParams" struct [here](../wiki/API#fprojectileinjuryparams).
 
 In addition to the above, you can also use the "WithUpdate" variations to add a delegate that will be called every time the bullet/projectile has updated it's position. Keep in mind that this can be called multiple times per tick and may have performance drawbacks if used improperly.  
