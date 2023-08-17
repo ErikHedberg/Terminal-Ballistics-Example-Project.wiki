@@ -1,8 +1,8 @@
 # Changelog
 
-<ins>Latest Version: v1.0.44</ins>
+<ins>Latest Version: v1.0.50</ins>
 
-## v1.0.50 (*Pending Approval*)
+## v1.0.50
 - Added tracers
 - Added two variations of .300 AAC Blackout (110gr Hornady A-MAX and 220gr Federal Subsonic)
 - Overhauled projectile penetration calculations
