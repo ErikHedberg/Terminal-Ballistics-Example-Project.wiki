@@ -1,4 +1,11 @@
-<ins>Latest Version: v1.0.44</ins>
+<ins>Latest Version: v1.0.50</ins>
+
+# Version 1.0.50
+| Engine Version | Link |
+|----------------|------|
+| 5.0 | [v1.0.50 \(5.0\)](../releases/tag/v1.0.50-(5.0)) |
+| 5.1 | [v1.0.50 \(5.1\)](../releases/tag/v1.0.50-(5.1)) |
+| 5.2 | [v1.0.50 \(5.2\)](../releases/tag/v1.0.50-(5.2)) |
 
 # Version 1.0.4x
 | Engine Version | Link |
