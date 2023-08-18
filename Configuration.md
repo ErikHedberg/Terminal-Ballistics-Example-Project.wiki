@@ -11,6 +11,12 @@
 **Name**: tb.Ballistics.PrintBallisticsDebugInfo  
 **Description**: Whether or not to print ballistics debug info. Mostly relates to penetration.  
 
+**CVarWorkerThreadStackSize** : `int32`  
+**Name**: tb.Thread.WorkerThreadStackSize  
+**Description**: Amount of memory available to each worker thread. \(KiB\)  
+**Default Value**: 256  
+*Note: This should be used with caution, as low values can cause stack overflow errors and high values can result in increased memory usage.*  
+
 # Default Engine Configuration
 As part of the config files in this plugin, there are some settings that pertain to the engine which *should* be automatically added (but might not be).
 The main settings of concern are the "SurfaceTypes" which are rather tedious to enter by hand so they are included in the configuration.
