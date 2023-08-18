@@ -2,6 +2,19 @@
 
 <ins>Latest Version: v1.0.50</ins>
 
+## v1.0.51 (Pending Approval)
+- Reduced memory footprint of projectiles and threads
+- Improved performance
+- Fixed contention over query for physical material from a material instance
+- Added more profiling events
+- Increased likelihood of new threads being created to handle task overflow
+- Improved task and thread cleanup both during play and at end of play
+- Fixed projectile injury events not firing
+- Fixed stack overflow caused by traces against dense geometry. (increased thread stack size)
+- Stopped injuries from overriding valid physical material on actors/components in the hit result
+- Added plain tag to flag actors/components for injury
+- Tracers no longer reference invalid material
+
 ## v1.0.50
 - Added tracers
 - Added two variations of .300 AAC Blackout (110gr Hornady A-MAX and 220gr Federal Subsonic)
