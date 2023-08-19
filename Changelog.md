@@ -1,8 +1,8 @@
 # Changelog
 
-<ins>Latest Version: v1.0.50</ins>
+<ins>Latest Version: v1.0.51</ins>
 
-## v1.0.51 (Pending Approval)
+## v1.0.51
 - Reduced memory footprint of projectiles and threads
 - Improved performance
 - Fixed contention over query for physical material from a material instance
