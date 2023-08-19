@@ -1,4 +1,4 @@
-<ins>Latest Version: v1.0.50</ins>
+<ins>Latest Version: v1.0.51</ins>
 
 # Version 1.0.50/1.0.51
 | Engine Version | Link |
