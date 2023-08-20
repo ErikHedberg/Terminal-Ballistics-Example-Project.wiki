@@ -17,3 +17,6 @@
 
 ## Bullet Deformation
  - [ ] Refined bullet deformation calculations
+
+## Misc
+ - [ ] Tracer activation distance and duration
