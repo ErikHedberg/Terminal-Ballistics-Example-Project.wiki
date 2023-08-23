@@ -2,6 +2,12 @@
 
 <ins>Latest Version: v1.0.51</ins>
 
+## v1.0.52 (Pending Approval)
+- Added helper function for bulk projectile addition `GenerateLaunchParamsDistributedOnSphere` so that it doesn't have to be done in blueprint. (~1-5ms performance gain vs blueprint).
+- Added "MuzzleVelocity" property to bullets to allow you to store a standard muzzle velocity for each bullet.
+- Fixed incorrect penetration calculation.
+- Misc performance optimizations.
+
 ## v1.0.51
 - Reduced memory footprint of projectiles and threads
 - Improved performance
