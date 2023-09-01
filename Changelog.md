@@ -1,6 +1,16 @@
 # Changelog
 
-<ins>Latest Version: v1.0.52</ins>
+<ins>Latest Version: v1.0.53</ins>
+
+## v1.0.53
+- Fixed crash on AMD hardware when using the `GenerateLaunchParamsDistributedOnSphere` function.
+- Added "Radius" input to `GenerateLaunchParamsDistributedOnSphere`
+- Fixed bug where the exit hit result was incorrectly returned in place of the initial impact hit result.
+- Fixed bug where projectiles and bullets would be prematurely removed if one was
+- Updated ricochet calculation to account for the ricochet settings of the projectile.
+- Further improved surface detection of pawns/players/hit-zones
+- Removed "ApparentSurfaceArea".
+- Removed deprecated ricochet functions.
 
 ## v1.0.52
 - Added helper function for bulk projectile addition `GenerateLaunchParamsDistributedOnSphere` so that it doesn't have to be done in blueprint. (~1-5ms performance gain vs blueprint).
