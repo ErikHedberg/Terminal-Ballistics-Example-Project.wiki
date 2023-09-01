@@ -9,7 +9,7 @@
 - Fixed bug where projectiles and bullets would be prematurely removed if one was
 - Updated ricochet calculation to account for the ricochet settings of the projectile.
 - Further improved surface detection of pawns/players/hit-zones
-- Removed "ApparentSurfaceArea".
+- Removed "ApparentSurfaceArea" property from bullets as part of the ongoing effort to simplify bullet creation.
 - Removed deprecated ricochet functions.
 
 ## v1.0.52
