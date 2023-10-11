@@ -9,8 +9,8 @@ Simplistically, the system of equations governing our projectile movement are:
 \frac{\Delta x}{\Delta t} & = & v(t) & \\\
 \frac{\Delta v}{\Delta t} & = & \dot{v}( t) \  & = & \begin{bmatrix}
 0\\
--9.81\\
-0
+0\\
+-9.81
 \end{bmatrix} -\ \frac{\hat{F}_{D}( v)}{m}\\
 \end{gather*}
 ```
