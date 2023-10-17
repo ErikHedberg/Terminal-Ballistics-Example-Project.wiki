@@ -188,6 +188,14 @@ void OnUpdateFunction(const FTBProjectileFlightData& CurrentFlightData)
 }
 Subsystem->AddAndFireBulletWithUpdate(Bullet, LaunchParams, &OnUpdateFunction);
 ```
+### Tags
+Using actor or component level tags, you can direct TerminalBallistics to selectively ignore actors/components entirely, or simply let bullets penetrate without losing any velocity.  
+| Tag Name | Description | 
+|----------|-------------|
+| `TBIgnore` | Object is completely ignored. No hit events are registered. |  
+| `TBIgnorePenetration` | Object receives hit events, but no velocity is lost during penetration. |  
+| `Impenetrable` | Object receives hit events, but bullets/projectiles cannot penetrate. |  
+
 ### Material Setup
 To determine what to do when a bullet hits an object, it needs some way to figure out the material properties of that object.  
 #### Physical Materials
