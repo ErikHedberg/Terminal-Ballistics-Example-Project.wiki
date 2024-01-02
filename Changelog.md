@@ -1,6 +1,15 @@
 # Changelog
 
-<ins>Latest Version: v1.0.53</ins>
+<ins>Latest Version: v1.0.55</ins>
+
+## v1.0.55
+- Added "Fly-By" interface to allow actors to be notified when a projectile passes near them
+- Fixed `OnInjure` delegate not being correctly fired in some cases
+- Added .338 and 9x18mm
+- Added `TBIgnore` and `TBIgnorePenetration` tags
+- Improved GC resilience
+- Fixed dedicated server crash
+- Fixed error that could occur when constructing or accessing the `FTBPresetMaterialProperties` struct
 
 ## v1.0.53
 - Fixed crash on AMD hardware when using the `GenerateLaunchParamsDistributedOnSphere` function.
