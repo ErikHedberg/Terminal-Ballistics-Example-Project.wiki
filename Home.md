@@ -11,10 +11,12 @@ Choose from a set of built-in calibrated bullets or create your own using a simp
 *Current material penetration calculations are based primarily on material fracture and yield failure. The current system may yield unexpected results with objects greater than 20cm in thickness or low Young's Moduli*
 ## Quick-Start
 ### Basic Requirements
-- Unreal Engine (5.0+)
-- *Optional:* A project using an engine version compatible with this plugin (5.0+)
+- Unreal Engine (5.1+)*
+- *Optional:* A project using an engine version compatible with this plugin (5.1+)*
   - If you do not already have one or wish to start fresh, you can download the example project for your preferred engine version from [here](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/wiki/Example-Project-Links).
-- The Terminal Ballistics plugin
+- The Terminal Ballistics plugin  
+
+*While UE 5.0 is also compatible, it is no longer being actively maintained.
 
 ### Installation
 Once you have a project ready, open it in the Unreal Engine Editor.
