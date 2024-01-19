@@ -199,8 +199,6 @@ Member functions:
 - TCanBulkSerialize: true
 - TIsPODType: true
 - WithIdenticalViaEquality: true
-- WithSerializer: true
-- WithStructuredSerializer: true
 - WithNetSerializer: true
 - WithNetSharedSerialization: true
 
@@ -228,8 +226,6 @@ Member functions:
 | FVector | GetAccelerationMeters | `FVector GetAccelerationMeters() const` | Returns acceleration in (m/s<sup>2</sup>) |
 
 - TIsPODType : true
-- WithSerializer : true
-- WithStructuredSerializer : true
 - WithNetSerializer : true
 - WithNetSharedSerialization : true
 
