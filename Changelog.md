@@ -1,6 +1,15 @@
 # Changelog
 
-<ins>Latest Version: v1.0.55</ins>
+<ins>Latest Version: v1.0.56</ins>
+
+## v1.0.56
+- Fixed FTBImpactParams serialization
+- Added "IgnoreOwnerDistance" to prevent projectiles from colliding with their owner prematurely
+- Reduced time between projectile launch and first update
+- General serialization improvements to reduce networked struct size
+- Cleaned up unused #include statements
+- Stricter IWYU adherence
+- Added serialization unit tests to cover a majority of the serialized structs
 
 ## v1.0.55
 - Added "Fly-By" interface to allow actors to be notified when a projectile passes near them
