@@ -161,13 +161,22 @@ Triggered when the bullet/projectile hits an object that meets any of the follow
   - The hit component has either the "Flesh" or "Bone" tag. (These are not gameplay tags, just normal tags)
   - The surface type of the hit component is either flesh or bone.  
   
-This is similar to the impact event, and also returns the same impact struct, but also includes information about the injury in the form of an "FProjectileInjuryParams" struct. You can find more information on the contents of the "FProjectileInjuryParams" struct [here](../wiki/API#fprojectileinjuryparams).
+This is similar to the impact event, and also returns the same impact struct, but also includes information about the injury in the form of an "FProjectileInjuryParams" struct. You can find more information on the contents of the "FProjectileInjuryParams" struct [here](../wiki/API#fprojectileinjuryparams).  
 
-In addition to the above, you can also use the "WithUpdate" variations to add a delegate that will be called every time the bullet/projectile has updated it's position. Keep in mind that this can be called multiple times per tick and may have performance drawbacks if used improperly.  
-The update event has an "FTBProjectileFlightData" struct which contains the current position of the bullet/projectile along with it's velocity and acceleration in meters per second.
+By implementing the `ITerminalBallisticsGameModeBaseInterface` interface in your game mode, some of these events will automatically be triggered when a projectile/bullet is fired on the server. The **OnImpact**, **OnExit**, and **OnInjure** events for both projectiles and bullets are available.  
+![Game Mode Events](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/1a076a89-ea9f-4c41-a1e7-1b8880f824d4)  
+
+In addition to the above, you can also use the "WithUpdate" function variations to add a delegate that will be called every time the bullet/projectile has updated it's position. Keep in mind that this can be called multiple times per tick and may have performance drawbacks if used improperly.  
+The update event contains an "FTBProjectileFlightData" struct which contains the current position of the bullet/projectile along with it's velocity and acceleration in meters per second.
 
 ![AddAndFire Callback Nodes](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/59b004ef-5242-448b-a157-4cd48dd28a92)  
 
+##### Adding Callbacks
+Once you have placed one of the above blueprint nodes, simple drag off of one of the delegate pins and select "Custom Event".
+![Select Custom Event](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/134e8a45-b41e-4401-80fb-3d245a8cb6b0)
+![image](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/439c4572-4987-4203-bd3e-7968f5c29629)  
+
+  
 If you are using C++, you can pass in delegates like in the blueprint version, but you also have the option to pass a TFunction which will be called as well.
 Some examples:
 ```cpp
@@ -190,6 +199,8 @@ void OnUpdateFunction(const FTBProjectileFlightData& CurrentFlightData)
 }
 Subsystem->AddAndFireBulletWithUpdate(Bullet, LaunchParams, &OnUpdateFunction);
 ```
+
+
 ### Tags
 Using actor or component level tags, you can direct TerminalBallistics to selectively ignore actors/components entirely, or simply let bullets penetrate without losing any velocity.  
 | Tag Name | Description | 
