@@ -172,7 +172,7 @@ The update event contains an "FTBProjectileFlightData" struct which contains the
 ![AddAndFire Callback Nodes](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/59b004ef-5242-448b-a157-4cd48dd28a92)  
 
 ##### Adding Callbacks
-Once you have placed one of the above blueprint nodes, simple drag off of one of the delegate pins and select "Custom Event".
+Once you have placed one of the above blueprint nodes, simple drag off of one of the delegate pins and select "Custom Event".  
 ![Select Custom Event](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/134e8a45-b41e-4401-80fb-3d245a8cb6b0)
 ![image](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/439c4572-4987-4203-bd3e-7968f5c29629)  
 
