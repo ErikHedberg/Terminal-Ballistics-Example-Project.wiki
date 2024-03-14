@@ -20,3 +20,10 @@
 
 ## Misc
  - [ ] Tracer activation distance and duration
+
+## Bullets
+- [ ] .22 LR
+- [x] .45 ACP
+- [x] 5.7x28mm
+- [ ] 6.5 Creedmoor
+- [ ] Various shotgun loads
