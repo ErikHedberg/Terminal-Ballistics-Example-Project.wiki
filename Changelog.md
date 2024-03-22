@@ -1,6 +1,22 @@
 # Changelog
 
-<ins>Latest Version: v1.0.56</ins>
+<ins>Latest Version: v1.0.58</ins>
+
+## v1.0.58
+- Fixed "Print Debug Info" and "Draw Debug Traces" options not working
+- Fixed crashes that could occur when rapidly adding projectiles/bullets
+- Changed bulk projectile/bullet addition method
+- Added .380ACP, .45ACP, and 5.7x28mm bullets
+- Minor changes to ballistic properties of some bullets
+- Further reduced launch delay
+- Improved external ballistics simulation with corrective substepping
+- Significantly improved performance of large concurrent simulations
+- Improved thread safety
+- Started framework for multi-projectile "bullets" such as buckshot
+- Refined G1 drag curve, added drag model for spherical projectiles
+- Improved fluid interaction
+- Added full support for UE 5.4
+- Implemented strict IWYU enforcement, latest include order, latest build settings, and C++ 20 support for versions installed to UE 5.2+
 
 ## v1.0.56
 - Fixed FTBImpactParams serialization
