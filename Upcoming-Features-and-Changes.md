@@ -12,7 +12,7 @@
 ## Penetration
  - [ ] Penetration and ricochet calculations for fluids and particulates
  - [ ] Optional simplified penetration functions, with more user control
- - [ ] Account for additional modes of material failure
+ - [x] Account for additional modes of material failure
  - [x] Deflection caused by oblique penetration
 
 ## Bullet Deformation
