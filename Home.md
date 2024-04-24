@@ -11,12 +11,12 @@ Choose from a set of built-in calibrated bullets or create your own using a simp
 *Current material penetration calculations are based primarily on material fracture and yield failure. The current system may yield unexpected results with objects greater than 20cm in thickness or low Young's Moduli*
 ## Quick-Start
 ### Basic Requirements
-- Unreal Engine (5.1+)*
-- *Optional:* A project using an engine version compatible with this plugin (5.1+)*
+- Unreal Engine (5.2+)*
+- *Optional:* A project using an engine version compatible with this plugin (5.2+)*
   - If you do not already have one or wish to start fresh, you can download the example project for your preferred engine version from [here](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/wiki/Example-Project-Links).
 - The Terminal Ballistics plugin  
 
-*While UE 5.0 is also compatible, it is no longer being actively maintained.
+*While UE 5.0 and 5.1 are also compatible, they no longer being actively maintained and may be out of date.
 
 ### Installation
 Once you have a project ready, open it in the Unreal Engine Editor.
@@ -46,7 +46,7 @@ The basic overview of the subsystem is this:
 
 There are two distinct types of simulated projectiles:
 - Projectile
-  - Described by the "FProjectile" struct, this represents a simple projectile in the shape of a capsule.
+  - Described by the "FTBProjectile" struct, this represents a simple projectile in the shape of a capsule.
 - Bullet
   - The main focus of the plugin, these represent bullets and include properties relating to their ballistic performance such as their sectional density and ballistic coefficient.  
 Currently, only G1 and G7 ballistic coefficients are supported.  
@@ -54,7 +54,9 @@ Bullets are stored as data assets of the type "UBulletDataAsset" in the content 
   - Internal bullet representations:
     - FTBBullet: The actual bullet struct.
     - BulletPointer: Globally scoped type alias `typedef TSharedPtr<FTBBullet> BulletPointer;`
-    - BulletPointerUnique: Globally scoped type alias `typedef TUniquePtr<FBTBullet> BulletPointerUnique;`
+    - BulletPointerUnique: Globally scoped type alias `typedef TUniquePtr<FBTBullet> BulletPointerUnique;`  
+
+A full listing of the `UTerminalBallisticsSubsystem` API is available [here.](../wiki/TerminalBallisticsSubsystem)
 ______
 ### Adding and Firing Projectiles
 #### Launch Params
@@ -63,13 +65,13 @@ When you want to actually fire or "launch" a bullet/projectile, you'll need to t
 ![FTBLaunchParams](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/d6348c90-256f-497f-b745-d236420f19f2)  
 I won't cover all of the details here as they are listed in the API page linked above, but here are some of the important ones.
 
-- **<ins>Projectile Speed:</ins> (m/s)** This is how fast the projectile will be travelling when it is launched. Keep in mind that this value is in m/s, while unreal has the centimeter as its unit. You can easily convert cm/s to m/s by diving the speed value by 100.  
+- **<ins>Projectile Speed:</ins> (m/s)** This is how fast the projectile will be travelling when it is launched. Keep in mind that this value is in m/s, while Unreal has the centimeter as its default unit. You can easily convert cm/s to m/s by multiplying the speed value by 100.  
 - **<ins>Effective Range:</ins> (meters)** Roughly how far you expect your projectile to be able to travel. This value is multiplied by 3 for the simulation just to be on the safe side.  
 - **<ins>Fire Location:</ins>** Where the projectile should be launched from. This should be given in world-space coordinates, no unit conversions required.  
 - **<ins>Fire Direction:</ins>** The direction that the projectile should be launched in. 
 
 #### Method 1: Using the Blueprint Graph
-_Most nodes will require an actor to serve as the projectile's "owner", so be sure that you can provide one._  
+_Most nodes will require an actor to serve as the projectile's "Owner", so be sure that you can provide one._  
 To add a bullet or projectile, simple use the "Add Bullet" or "Add Projectile" nodes respectively.
 When adding a bullet/projectile, you will be given it's Id. This is effectively a reference to the bullet/projectile within the subsystem, so you shouldn't discard it.
 
@@ -81,20 +83,19 @@ If you would like to immediately launch a bullet/projectile instead of adding it
 ![AddAndFire Nodes](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/5e221f85-3d09-428c-a259-f1432304e414)
 
 ##### Adding in bulk
-Adding and launching multiple projectiles at once can be achieved using the "Add Projectiles" node and the "Add And Fire Projectiles node. This works exactly the same as the previous examples, however these functions take in __arrays__ of information as parameters.  
-Currently bullets are not supported for bulk operations.  
+Adding and launching multiple projectiles at once can be achieved using the "Add Projectiles" node and the "Add And Fire Projectiles node. This works exactly the same as the previous examples, however these functions take in __arrays__ of information as parameters.    
 Note: You may notice multiple versions of these nodes, one is a member of the subsystem, while the other is a static function. Both do the same thing. 
 
 #### Method 2: C++
-Relevant classes and includes:
+Some relevant classes and includes:
 - `UTerminalBallisticsSubsystem` : `#include "Subsystems/TerminalBallisticsSubsystem.h"`
 - `UTerminalBallisticsStatics` : `#include "TerminalBallisticsStatics.h"`
   - Provides some helper functions
 - `UBulletDataAsset` : `#include "BulletDataAsset.h"`
-- [`FTBProjectileFlightData`](../wiki/API#ftbprojectileflightdata) : `#include "TerminalBallisticsTypes.h`
+- [`FTBProjectileFlightData`](../wiki/API#ftbprojectileflightdata) : `#include "Types/TBProjectileFlightData.h`
 - [`FTBLaunchParams`](../wiki/API#ftblaunchparams) : `#include "TerminalBallisticsTypes.h"`
 ##### AddAndFire
-Here you have the option of using the static functions provided by `UTerminalBallisticsStatics` instead of directly accessing the subsystem. These functions will attempt to get the subsystem every call however, so keep that in mind.  
+Here you have the option of using the static functions provided by `UTerminalBallisticsStatics` instead of directly accessing the subsystem.  
 The Add/AddAndFire functions will return the Id that was assigned to that bullet/projectile. If you plan on manually launching/removing the bullet/projectile, or want to keep track of it for when delegates are fired to identify the bullet/projectile that caused that event, then you should hold on to this.  
 Using UTerminalBallisticsStatics:
 - `AddAndFireBullet`/`AddAndFireProjectile`: Does what it says on the tin. Adds a bullet or projectile to the subsystem and immediately fires it.
@@ -102,18 +103,18 @@ Using UTerminalBallisticsStatics:
     - `static void AddAndFireBullet(AActor* Owner, TSoftObjectPtr<UBulletDataAsset> Bullet, FTBLaunchParams& LaunchParams, const FTBProjectileId& Id, int32 DebugType = 0)`
     - `static void AddAndFireProjectile(AActor* Owner, const FProjectile& Projectile, const FPhysMatProperties& ProjectilePhysicalProperties, FTBLaunchParams& LaunchParams, const FTBProjectileId& Id, int32 DebugType = 0)`
   - Example usage:
-    - `const FTBProjectileId Id = UTerminalBallisticsStatics::AddAndFireBullet(this, Bullet, LaunchParams, Id);`
-    - `const FTBProjectileId Id = UTerminalBallisticsStatics::AddAndFireProjectile(this, Projectile, FPhysMatProperties::GetDefault(), LaunchParams, Id);`  
+    ```c++
+    const FTBProjectileId Id = UTerminalBallisticsStatics::AddAndFireBullet(this, Bullet, LaunchParams, Id);
+    ```
+    ```c++
+    const FTBProjectileId Id = UTerminalBallisticsStatics::AddAndFireProjectile(this, Projectile, FPhysMatProperties::GetDefault(), LaunchParams, Id);
+    ```  
 
 *Note: if you don't have an Id already, you can use `FTBProjectileId::CreateNew()` to generate one, or `FTBProjectileId::None`, which will have the subsystem generate one for you.*
 
 If you choose to reference the subsystem directly:
 - `FTBProjectileId AddAndFireBullet(const UBulletDataAsset* BulletDataAsset, const FTBLaunchParams& LaunchParams, const FTBProjectileId& Id, AActor* Owner = nullptr, int32 DebugType = 0)`
-- `FTBProjectileId AddAndFireBullet(BulletPointer Bullet, const FTBLaunchParams& LaunchParams, AActor* Owner = nullptr, int32 DebugType = 0, const FTBProjectileId& Id = FTBProjectileId::None)`  
-- `FTBProjectileId AddAndFireBullet(FTBBulletSimData& SimData, const FTBLaunchParams& LaunchParams, AActor* Owner = nullptr, int32 DebugType = 0)`
-- `FTBProjectileId AddAndFireProjectile(FTBProjectileSimData& ProjectileSimData, const FTBLaunchParams& LaunchParams, const FTBProjectileId& Id, AActor* Owner = nullptr, int32 DebugType = 0)`
-
-You'll notice that when using the subsystem, "Owner" is optional. However, if you do not provide one in the function call then the Owner __must__ be present in the "LaunchParams" struct.
+- `FTBProjectileId AddAndFireProjectile(FTBProjectileSimData& ProjectileSimData, const FTBLaunchParams& LaunchParams, const FTBProjectileId& Id, AActor* Owner = nullptr, int32 DebugType = 0)`  
 
 ##### Adding, removing, and launching
 For this you will need to access the subsystem directly.
@@ -122,7 +123,6 @@ For this you will need to access the subsystem directly.
 - `FTBProjectileId AddBullet(BulletPointer Bullet, AActor* Owner = nullptr)`
 - `FTBProjectileId AddBulletFromDataAsset(const UBulletDataAsset* BulletDataAsset, AActor* Owner, int32 DebugType = 0)`  
 This is a helper function to allow you to pass in a bullet via it's data asset.  
-Note that "Owner" is __not__ optional in this case.
 ###### Adding Projectiles:
 - `FTBProjectileId AddProjectile(FTBProjectileSimData& ToAdd, const FTBProjectileId& Id, AActor* Owner = nullptr)`
 - `TArray<FTBProjectileId> AddProjectiles(TArray<FTBProjectileSimData> ToAdd, TArray<FTBProjectileId>& Ids, AActor* Owner= nullptr)`  
@@ -133,8 +133,6 @@ Same as the previous function, but this allows you to add multiple projectiles a
 - `void RemoveBulletById(const FTBProjectileId& Id)`
 - `void RemoveProjectile(FTBProjectileSimData& ToRemove)`
 - `void RemoveProjectileById(const FTBProjectileId& Id)`
-- `void RemoveProjectiles(TArray<FTBProjectileSimData> ToRemove)`
-- `void RemoveProjectilesById(TArray<FTBProjectileId> ToRemove)`
 
 ###### Launching/Firing
 - `void FireBullet(const FTBProjectileId& Id, const FTBLaunchParams& LaunchParams, int32 DebugType = 0)`
@@ -161,7 +159,7 @@ Triggered when the bullet/projectile hits an object that meets any of the follow
   - The hit component has either the "Flesh" or "Bone" tag. (These are not gameplay tags, just normal tags)
   - The surface type of the hit component is either flesh or bone.  
   
-This is similar to the impact event, and also returns the same impact struct, but also includes information about the injury in the form of an "FProjectileInjuryParams" struct. You can find more information on the contents of the "FProjectileInjuryParams" struct [here](../wiki/API#fprojectileinjuryparams).  
+This is similar to the impact event, and also returns the same impact struct, but also includes information about the injury in the form of an "FTBProjectileInjuryParams" struct. You can find more information on the contents of the "FTBProjectileInjuryParams" struct [here](../wiki/API#fprojectileinjuryparams).  
 
 By implementing the `ITerminalBallisticsGameModeBaseInterface` interface in your game mode, some of these events will automatically be triggered when a projectile/bullet is fired on the server. The **OnImpact**, **OnExit**, and **OnInjure** events for both projectiles and bullets are available.  
 ![Game Mode Events](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/1a076a89-ea9f-4c41-a1e7-1b8880f824d4)  
@@ -223,4 +221,5 @@ To add, remove, or modify materials, you can refer to the "Materials" array in t
 
 ![Materials Settings](https://github.com/ErikHedberg/Terminal-Ballistics-Example-Project/assets/13501941/6cbcaef1-a559-4733-a039-0ad0559b0a69)  
 These materials are added to the `UTBPhysMatManager` singleton class, which is responsible for coordinating the link between materials, surfaces, tags, and physical materials.  
-In addition, you can also select data tables containing more material mappings which will be loaded into the PhysMatManager alongside those in the configuration array. This can be done through the "Additional Data Tables To Load" setting.
+In addition, you can also select data tables containing more material mappings which will be loaded into the PhysMatManager alongside those in the configuration array. This can be done through the "Additional Data Tables To Load" setting.  
+More information regarding materials and their usage can be found [here.](../wiki/Materials-&-Material-Properties)
