@@ -2,22 +2,27 @@
 In Unreal Engine, the physical properties of an object are controlled by a [Physical Material](https://dev.epicgames.com/documentation/en-us/unreal-engine/physical-materials-in-unreal-engine) asset. These can be assigned to a material/material instance, or directly to an object.  
 While the Physical Material assets allow for the assignment of basic material properties to aid with physics simulation, they are not suitable for complex tasks like stress/strain analysis or failure prediction. As such, Terminal Ballistics uses a different data structure to hold material properties, the `FPhysMatProperties` struct. For brevity I will be referring to instances of these as a "PhysMat".  
 <details>
-<summary>FPhysMatProperties Struct</summary>
+<summary>FPhysMatProperties Struct Members</summary>
 
-| Type | Name | Units |
+| Name| Type | Units |
 |------|------|:-----:|
-| FName | MaterialName | - |
-| FGameplayTag | GameplayTag | - |
-| float | Density | $\text{g/cm}^3$ |
-| float | FractureToughness | $\text{MPa - m}^{0.5}$ |
-| float | UltimateTensileStrength | MPa |
-| float | CompressiveStrength | MPa |
-| float | ShearStrength | MPa |
-| float | PoissonsRatio | - |
-| float | YoungsModulus | GPa |
-| float | CoefficientOfFriction | - |
-| float | Viscosity | $\text{m}^2\cdot\text{s}^{-1}$ |
-
+| MaterialName | FName |
+| GameplayTag | FGameplayTag |
+| Density | float | $\text{g/cm}^3$ |
+| FractureToughness | float | $\text{MPa - m}^{0.5}$ |
+| UltimateTensileStrength | float | MPa |
+| CompressiveStrength | float | MPa |
+| ShearStrength | float | MPa |
+| PoissonsRatio | float |
+| YoungsModulus | float | GPa |
+| CoefficientOfFriction | float |
+| Viscosity | float | $\text{m}^2\cdot\text{s}^{-1}$ |
+| StrainRateFactor | float |
+| SurfaceType | TEnumAsByte\<EPhysicalSurface\> |
+| RicochetProperties | FTBRicochetProperties |
+| bIsFluid | uint8 |
+| bIsParticulate | uint8 |
+| bUseCustomRicochetProperties | uint8 |
 </details>
 
 Since there is no reason to prohibit the use of standard Physical Materials, Terminal Ballistics instead allows for a mapping between a Physical Material asset and a PhysMat, along with a gameplay tag. This takes the form of an array of [`FTBPhysMatMapping`](../wiki/API#ftbphysmatmapping) structs, which store a Physical Material asset and a PhysMat.  
