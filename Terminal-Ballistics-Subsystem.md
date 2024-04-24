@@ -23,7 +23,7 @@ This is not an exhaustive list, and only covers *public* member functions.
 <details>
 <summary>Getters</summary>
 
-##### Note: "Inactive" refers to a bullet or projectile that has not been launched yet or is waiting to be launched.
+Note: "Inactive" refers to a bullet or projectile that has not been launched yet or is waiting to be launched.
 ___
 ```c++
 int GetNumActiveBullets() const;
@@ -31,7 +31,7 @@ int GetNumActiveBullets() const;
 ```c++
 int GetNumActiveProjectiles() const;
 ```
-###### Returns the number of bullets or projectiles currently simulating, respectively.  
+Returns the number of bullets or projectiles currently simulating, respectively.  
 ___
   
 ```c++
@@ -40,7 +40,7 @@ bool HasActiveBullets() const;
 ```c++
 bool HasActiveProjectiles() const;
 ```
-###### Returns whether or not any bullets or projectiles are currently simulating, respectively.  
+Returns whether or not any bullets or projectiles are currently simulating, respectively.  
 ___
 ```c++
 int GetNumInactiveBullets() const;
@@ -48,7 +48,7 @@ int GetNumInactiveBullets() const;
 ```c++
 int GetNumInactiveProjectiles() const;
 ```
-###### Returns the number of bullets or projectiles not currently simulating, respectively.  
+Returns the number of bullets or projectiles not currently simulating, respectively.  
 ___
 ```c++
 int GetTotalBullets() const;
@@ -56,7 +56,7 @@ int GetTotalBullets() const;
 ```c++
 int GetTotalProjectiles() const;
 ```
-###### Returns the number of bullet or projectiles present in the subsystem, respectively.
+Returns the number of bullet or projectiles present in the subsystem, respectively.
 ___
  ```c++
 bool HasInactiveBullets() const;
@@ -64,7 +64,7 @@ bool HasInactiveBullets() const;
 ```c++
 bool HasInativeProjectiles() const;
 ```
-###### Returns whether or not any bullets or projectiles are currently inactive, respectively.  
+Returns whether or not any bullets or projectiles are currently inactive, respectively.  
 ___
 ```c++
 bool HasAnyBullets() const;
@@ -72,21 +72,21 @@ bool HasAnyBullets() const;
 ```c++
 bool HasAnyProjectiles() const;
 ```
-###### Returns whether or not any bullets or projectiles are present in the subsystem, respectively.  
+Returns whether or not any bullets or projectiles are present in the subsystem, respectively.  
 ___
 ```c++
 bool HasAnyBulletsOrProjectiles() const;
 ```
-###### Checks to see if there are any bullets/projectiles on the Projectile Thread.
+Checks to see if there are any bullets/projectiles on the Projectile Thread.
 ___
 ```c++
 bool HasBullet(const FTBProjectileId Id) const;
 ```
-###### Checks to see if there is a bullet with the given Id.
+Checks to see if there is a bullet with the given Id.
 ```c++
 bool HasProjectile(const FTBProjectileId& Id) const;
 ```
-###### Checks to see if there is a projectile with the given Id.
+Checks to see if there is a projectile with the given Id.
 ___
 ##### C++ Only
 ```c++
@@ -99,11 +99,11 @@ ___
 ```c++
 bool HasBulletInInactive(const FTBBulletSimData& Bullet) const;
 ```
-###### Checks to see if there is a bullet with the given Id currently inactive
+Checks to see if there is a bullet with the given Id currently inactive
 ```c++
 bool HasProjectileInInactive(const FTBProjectileSimData& Projectile) const;
 ```
-###### Checks to see if there is a projectile with the given Id currently inactive.
+Checks to see if there is a projectile with the given Id currently inactive.
 ___
 ##### C++ Only
 ```c++
