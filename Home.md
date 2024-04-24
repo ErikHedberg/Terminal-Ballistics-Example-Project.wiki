@@ -56,7 +56,7 @@ Bullets are stored as data assets of the type "UBulletDataAsset" in the content 
     - BulletPointer: Globally scoped type alias `typedef TSharedPtr<FTBBullet> BulletPointer;`
     - BulletPointerUnique: Globally scoped type alias `typedef TUniquePtr<FBTBullet> BulletPointerUnique;`  
 
-A full listing of the `UTerminalBallisticsSubsystem` API is available [here.](../wiki/TerminalBallisticsSubsystem)
+A full listing of the `UTerminalBallisticsSubsystem` API is available [here.](../wiki/Terminal-Ballistics-Subsystem)
 ______
 ### Adding and Firing Projectiles
 #### Launch Params
