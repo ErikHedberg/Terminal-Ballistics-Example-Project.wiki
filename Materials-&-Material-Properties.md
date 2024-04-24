@@ -1,6 +1,32 @@
 # Physical Materials
 In Unreal Engine, the physical properties of an object are controlled by a [Physical Material](https://dev.epicgames.com/documentation/en-us/unreal-engine/physical-materials-in-unreal-engine) asset. These can be assigned to a material/material instance, or directly to an object.  
 While the Physical Material assets allow for the assignment of basic material properties to aid with physics simulation, they are not suitable for complex tasks like stress/strain analysis or failure prediction. As such, Terminal Ballistics uses a different data structure to hold material properties, the `FPhysMatProperties` struct. For brevity I will be referring to instances of these as a "PhysMat".  
+<details>
+<summary>FPhysMatProperties Struct</summary>
+
+| Type | Name | Units |
+|------|------|:-----:|
+| FName | MaterialName | - |
+| FGameplayTag | GameplayTag | - |
+| float | Density | $g_0$g/cm ^3$ |
+
+```math
+g/cm^3
+```
+why $F_D$ and the drag vector $\hat{F}_D$
+```math
+\begin{array}{ c l }
+\text{Where:}\
+\text{m} & \text{is the mass of the projectile}&\\ 
+\hat{F}_{D}( v)&\text{ is the drag force}&
+\end{array}
+```
+When $a \ne 0$, there are two solutions to $ax^2 + bx + c = 0$ and they are:
+$$x = {-b \pm \sqrt{b^2-4ac} \over 2a}.$$
+
+_Square root of 9_
+$$\sqrt{9}$$
+</details>
 
 Since there is no reason to prohibit the use of standard Physical Materials, Terminal Ballistics instead allows for a mapping between a Physical Material asset and a PhysMat, along with a gameplay tag. This takes the form of an array of [`FTBPhysMatMapping`](../wiki/API#ftbphysmatmapping) structs, which store a Physical Material asset and a PhysMat.  
 Additionally, the base Physical Material class is extended by the `UTBPhysicalMaterialWithTags` class which can be used in place of a normal Physical Material but also allows for a Gameplay Tag and material name to be specified. The use of these assets, of any similar child classes of `UPhysicalMaterial` which implement `IGameplayTagAssetInterface` allow for fast lookup of material properties using specified Gameplay Tag which is uniquely linked to a PhysMat.  
@@ -59,4 +85,3 @@ Additionally, this interface provides an "OnDamaged" function, which is called a
 void OnDamaged(const bool bYielded, const double ImpartedEnergy, const FHitResult& HitResult)
 ```
 </details>
-
