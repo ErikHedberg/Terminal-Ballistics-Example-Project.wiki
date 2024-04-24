@@ -4,6 +4,7 @@ While the Physical Material assets allow for the assignment of basic material pr
 
 Since there is no reason to prohibit the use of standard Physical Materials, Terminal Ballistics instead allows for a mapping between a Physical Material asset and a PhysMat, along with a gameplay tag. This takes the form of an array of [`FTBPhysMatMapping`](../wiki/API#ftbphysmatmapping) structs, which store a Physical Material asset and a PhysMat.  
 Additionally, the base Physical Material class is extended by the `UTBPhysicalMaterialWithTags` class which can be used in place of a normal Physical Material but also allows for a Gameplay Tag and material name to be specified. The use of these assets, of any similar child classes of `UPhysicalMaterial` which implement `IGameplayTagAssetInterface` allow for fast lookup of material properties using specified Gameplay Tag which is uniquely linked to a PhysMat.  
+
 These mappings can easily be edited in the plugin settings, which are located in the "Plugins" section of the "Project Settings".  
 
 # Accessing Material Properties
