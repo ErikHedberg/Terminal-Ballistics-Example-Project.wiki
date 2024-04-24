@@ -8,24 +8,16 @@ While the Physical Material assets allow for the assignment of basic material pr
 |------|------|:-----:|
 | FName | MaterialName | - |
 | FGameplayTag | GameplayTag | - |
-| float | Density | $g_0$g/cm ^3$ |
+| float | Density | $\text{g/cm}^3$ |
+| float | FractureToughness | $\text{MPa - m}^{0.5}$ |
+| float | UltimateTensileStrength | MPa |
+| float | CompressiveStrength | MPa |
+| float | ShearStrength | MPa |
+| float | PoissonsRatio | - |
+| float | YoungsModulus | GPa |
+| float | CoefficientOfFriction | - |
+| float | Viscosity | $\text{m}^2\cdot\text{s}^{-1}$ |
 
-```math
-g/cm^3
-```
-why $F_D$ and the drag vector $\hat{F}_D$
-```math
-\begin{array}{ c l }
-\text{Where:}\
-\text{m} & \text{is the mass of the projectile}&\\ 
-\hat{F}_{D}( v)&\text{ is the drag force}&
-\end{array}
-```
-When $a \ne 0$, there are two solutions to $ax^2 + bx + c = 0$ and they are:
-$$x = {-b \pm \sqrt{b^2-4ac} \over 2a}.$$
-
-_Square root of 9_
-$$\sqrt{9}$$
 </details>
 
 Since there is no reason to prohibit the use of standard Physical Materials, Terminal Ballistics instead allows for a mapping between a Physical Material asset and a PhysMat, along with a gameplay tag. This takes the form of an array of [`FTBPhysMatMapping`](../wiki/API#ftbphysmatmapping) structs, which store a Physical Material asset and a PhysMat.  
