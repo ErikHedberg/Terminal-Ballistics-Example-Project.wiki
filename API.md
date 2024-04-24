@@ -160,24 +160,13 @@ Attributes:
 | public | double | WorldHumidity | 0.5 | Relative Humidity of the world at Z=0 (%) |
 
 
-### FTBPhysMatMapping
+#### FTBPhysMatMapping
 Provides a mapping between a surface type, physical material asset, and gameplay tag.  
 Attributes:
 | Specifiers | Type | Name |
 |------------|------|------|
-| public | FGameplayTag | Tag |
-| public | TEnumAsByte\<EPhysicalSurface\> | SurfaceType |
 | public | TSoftObjectPtr\<UPhysicalMaterial\> | PhysicalMaterial |
-| protected | FTBPhysMatMapping | DefaultMapping |
-
-
-### FTBPhysicalSurfaceMappings
-Provides a mapping between material names, surface types, physical materials, and gameplay tags.  
-Attributes:
-| Specifiers | Type | Name | Description |
-|------------|------|------|-------------|
-| public | TMap\<FName, FTBPhysMatMapping\> | Mappings | - |
-| public | FTBPhysMatMapping | Acrylic, Aluminum, etc... | One member for each default material. Not exposed to blueprint. |
+| public | FPhysMatProperties | PhysMatProperties |
 
 
 #### FTBProjectileId
