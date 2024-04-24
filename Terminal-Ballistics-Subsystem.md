@@ -1,4 +1,4 @@
-### Terminal Ballistics Subsystem
+# Terminal Ballistics Subsystem
 The Terminal Ballistics Subsystem is a Tickable World Subsystem which shares the lifetime of the game world and exists on the server, client, or both depending on the value of the SimulationNetMode setting in the Terminal Ballistics configuration. For more information regarding networking and replication, visit [Networking](../wiki/Networking)  
 This subsystem is the hub through which you can add, remove, and fire both projectiles and bullets. Nearly all functions within are thread-safe, unless otherwise specified.  
 The basic overview of the subsystem is this:
