@@ -1,4 +1,4 @@
-## Physical Materials
+# Physical Materials
 In Unreal Engine, the physical properties of an object are controlled by a [Physical Material](https://dev.epicgames.com/documentation/en-us/unreal-engine/physical-materials-in-unreal-engine) asset. These can be assigned to a material/material instance, or directly to an object.  
 While the Physical Material assets allow for the assignment of basic material properties to aid with physics simulation, they are not suitable for complex tasks like stress/strain analysis or failure prediction. As such, Terminal Ballistics uses a different data structure to hold material properties, the `FPhysMatProperties` struct. For brevity I will be referring to instances of these as a "PhysMat".  
 
@@ -6,7 +6,7 @@ Since there is no reason to prohibit the use of standard Physical Materials, Ter
 Additionally, the base Physical Material class is extended by the `UTBPhysicalMaterialWithTags` class which can be used in place of a normal Physical Material but also allows for a Gameplay Tag and material name to be specified. The use of these assets, of any similar child classes of `UPhysicalMaterial` which implement `IGameplayTagAssetInterface` allow for fast lookup of material properties using specified Gameplay Tag which is uniquely linked to a PhysMat.  
 These mappings can easily be edited in the plugin settings, which are located in the "Plugins" section of the "Project Settings".  
 
-## Accessing Material Properties
+# Accessing Material Properties
 While the mappings between Physical Materials and PhysMats are laid out in the plugin configuration, they are utilized and exposed at runtime by a singleton object called the PhysMatManager (`UTBPhysMatManager`). This class is responsible for performing material lookups, retrieving material properties from hit results, and even allowing for runtime modification of mappings.  
 This class can be accessed with Blueprint scripting using the `GetPhysMatManager` function, or in C++ via `UTBPhysMatManager::Get();`
 <details>
@@ -42,7 +42,7 @@ This class can be accessed with Blueprint scripting using the `GetPhysMatManager
 *`FSimpleMulticastDelegate::FDelegate` is equivalent to `TDelegate<void>`
 </details>
 
-## Dynamic Material Properties
+# Dynamic Material Properties
 In some cases it may be desirable for an object to report different material properties based on the location of a hit or various other factors such as the amount of damage it has sustained. Dynamically providing material properties separately from the standard Physical Material method can be achieved by implementing the `ITBDynamicMaterialPropertyManager` interface.  
 This interface allows for an arbitrary PhysMat to be returned based on an `FHitResult` with the `GetMaterialProperties` function, which is called when an object is struck by a projectile.  
 Additionally, this interface provides an "OnDamaged" function, which is called after projectile impact or penetration.  
