@@ -22,7 +22,7 @@ Bullets are stored as data assets of the type "UBulletDataAsset" in the content 
 This is not an exhaustive list, and only covers *public* member functions.  
 <details>
 <summary>Getters</summary>
-
+  
 Note: "Inactive" refers to a bullet or projectile that has not been launched yet or is waiting to be launched.
 ___
 ```c++
@@ -88,7 +88,7 @@ bool HasProjectile(const FTBProjectileId& Id) const;
 ```
 Checks to see if there is a projectile with the given Id.
 ___
-##### C++ Only
+C++ Only
 ```c++
 bool HasBullet(const FTBBulletSimData& Bullet) const;
 ```
@@ -105,13 +105,14 @@ bool HasProjectileInInactive(const FTBProjectileSimData& Projectile) const;
 ```
 Checks to see if there is a projectile with the given Id currently inactive.
 ___
-##### C++ Only
+C++ Only
 ```c++
 bool GetBullet(const FTBProjectileId& Id, FTBBulletSimData& Bullet) const;
 ```
 ```c++
 bool GetProjectile(const FTBProjectileId& Id, FTBProjectileSimData& Projectile) const
 ```
+___
 </details>
 
 <ins>More to come</ins>
