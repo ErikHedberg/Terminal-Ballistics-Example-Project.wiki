@@ -19,7 +19,7 @@
  - [ ] Refined bullet deformation calculations
 
 ## Misc
- - [ ] Tracer activation distance and duration
+ - [x] Tracer activation distance
 
 ## Bullets
 - [ ] .22 LR
