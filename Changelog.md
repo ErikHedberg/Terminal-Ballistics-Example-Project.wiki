@@ -8,7 +8,7 @@
 - Added "GravityMultiplier" parameter to allow for control of the influence of gravity on projectiles (Credit to Aquilus107 for this suggestion)
 - Increased size of default tracer systems for better visibility (Credit to Xerronn for this suggestion)
 - Added custom "Fire Bullet" node which allows for easy use of callbacks without binding events
-- Added `ITBDynamicMaterialPropertyManager` interface, which allows for objects to override their material properties
+- Added `ITBDynamicMaterialPropertyManager` interface, which allows for objects to override their material properties (Credit to Ttocs for this suggestion)
 - Updated some of the default material properties
 - Updated some bullet properties
 - Rework and refinement of penetration calculations, influenced by ["Exact Solutions of Axisymmetric Contact Problems"](https://library.oapen.org/handle/20.500.12657/23291) by Valentin L. Popov, Markus Heß, and Emanuel Willert.
