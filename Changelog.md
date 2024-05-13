@@ -1,6 +1,13 @@
 # Changelog
 
-<ins>Latest Version: v1.0.62</ins>
+<ins>Latest Version: v1.0.64</ins>
+
+## v1.0.64
+- Fixed missing module directory warning
+- File organization and separation of types
+- Game mode events are now marked `BlueprintNativeEvent` instead of `BlueprintImplementableEvent`, allowing for C++ overrides
+- Include directive optimization and cleanup
+- Misc cleanup and IWYU enforcement
 
 ## v1.0.62
 - Fixed multiple crashes related to the simulation of a large number of projectiles
