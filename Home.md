@@ -87,13 +87,6 @@ Adding and launching multiple projectiles at once can be achieved using the "Add
 Note: You may notice multiple versions of these nodes, one is a member of the subsystem, while the other is a static function. Both do the same thing. 
 
 #### Method 2: C++
-Some relevant classes and includes:
-- `UTerminalBallisticsSubsystem` : `#include "Subsystems/TerminalBallisticsSubsystem.h"`
-- `UTerminalBallisticsStatics` : `#include "TerminalBallisticsStatics.h"`
-  - Provides some helper functions
-- `UBulletDataAsset` : `#include "BulletDataAsset.h"`
-- [`FTBProjectileFlightData`](../wiki/API#ftbprojectileflightdata) : `#include "Types/TBProjectileFlightData.h`
-- [`FTBLaunchParams`](../wiki/API#ftblaunchparams) : `#include "TerminalBallisticsTypes.h"`
 ##### AddAndFire
 Here you have the option of using the static functions provided by `UTerminalBallisticsStatics` instead of directly accessing the subsystem.  
 The Add/AddAndFire functions will return the Id that was assigned to that bullet/projectile. If you plan on manually launching/removing the bullet/projectile, or want to keep track of it for when delegates are fired to identify the bullet/projectile that caused that event, then you should hold on to this.  
