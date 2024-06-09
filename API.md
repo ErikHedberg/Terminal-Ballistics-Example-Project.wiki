@@ -243,4 +243,13 @@ Contains launch params as well as the id of the projectile to be launched.
 | FTBProjectileId | Id |
 | int32 | DebugType |
 
+
+#### FTBSimplePhysMatProperties
+| Type | Name | Notes |
+|------|------|-------|
+| float | PenetrationResistance | Resistance to penetration. Bullets must meet or exceed this value for penetration to be considered. |
+| ETBPenetrationRequirement | PenetrationRequirement | Determines whether PenetrationResistance, EnergyRequiredToPenetrate, or both are used when considering penetration |
+| double | EnergyLossPerCm | Energy loss per centimeter (Joules) during penetration. |
+| double | EnergyRequiredToPenetrate | Minimum required kinetic energy required for a bullet to penetrate (Joules) |
+
 ***More To Come***
