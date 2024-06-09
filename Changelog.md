@@ -1,6 +1,14 @@
 # Changelog
 
-<ins>Latest Version: v1.0.64</ins>
+<ins>Latest Version: v1.0.65</ins>
+
+## v1.0.65
+- Added warnings to the custom "FireBullet" node
+- Fix to injury detection not capturing the material when surface types don't match or are not set up
+- Added TaskGuard to debug drawing task to mitigate the chances of related crashes
+- Fixed generation of spread vectors in `FTBSpreadParams`
+- Added ability to specify a custom function to be called to calculate penetration (currently only available in C++), will be extended in future
+- Added option for simplified penetration calculations, customizable per material. These can be enabled globally in the configuration or by material. See [`FTBSimplyPhysMatProperties`](API#ftbsimplephysmatproperties) for more detail.
 
 ## v1.0.64
 - Fixed missing module directory warning
