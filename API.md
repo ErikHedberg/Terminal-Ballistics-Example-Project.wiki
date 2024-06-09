@@ -17,7 +17,7 @@ An enum for the complexity of the penetration calculation.
 
 | Name     | Description |
 |----------|-------------|
-| Simplfied | Unimplemented |
+| Simplfied | - |
 | Complex  | Uses the physical properties of the projectile and the impacted object to calculate penetration. |
 
 #### ETBBallisticsDebugType
@@ -251,5 +251,15 @@ Contains launch params as well as the id of the projectile to be launched.
 | ETBPenetrationRequirement | PenetrationRequirement | Determines whether PenetrationResistance, EnergyRequiredToPenetrate, or both are used when considering penetration |
 | double | EnergyLossPerCm | Energy loss per centimeter (Joules) during penetration. |
 | double | EnergyRequiredToPenetrate | Minimum required kinetic energy required for a bullet to penetrate (Joules) |
+
+#### FTBSpreadParams
+| Type       | Name               | Default Value | Notes |
+|------------|--------------------|-------|---|
+| double     | HorizontalSpread   | 2.5 | How much the projectiles are spread apart horizontally. (Inches) |
+| double     | VerticalSpread     | 2.5 | How much the projectiles are spread apart vertically. (Inches) |
+| double     | Distance           | 10 | Distance at which the spread was measured. (Yards) |
+| FVector2D  | Variance           | (0.2, 0.2) | Random variation applied to spread. (Degrees) |  
+  
+*Note: the default values of this struct loosely represent the spread of a 12 gauge shotgun with 00 buckshot*
 
 ***More To Come***
