@@ -1,6 +1,19 @@
 # Changelog
 
-<ins>Latest Version: v1.0.65</ins>
+<ins>Latest Version: v1.0.66</ins>
+
+## v1.0.66
+- Performance improvements<sup>1</sup>
+- Fixed crash in packaged builds where preset bullets were not being initialized
+- Improvements to the "Simplified" penetration calculation mode
+- Penetration tweaks
+- Fixed incorrect calculation of frontal cross-sectional area in some cases
+- Removed "Instant" simulation option as it was not working as intended. A replacement is planned for an upcoming release
+- Made game mode functions virtual
+
+<sup>1</sup>: Details:
+- Drag calculation: ($\sim 2.9\mu s\ \text{down to} \ \sim 300ns$) ~89% speed increase
+- Penetration calculation: ($\sim 9.17\mu s\ \text{down to} \ \sim 3.7\mu s$) ~59% speed increase
 
 ## v1.0.65
 - Added warnings to the custom "FireBullet" node
