@@ -24,8 +24,8 @@ Once you have a project ready, open it in the Unreal Engine Editor.
 2. Restart the editor.
 3. Open the "Project Settings" menu.
   - Check the engine configuration
-    - Navigate to the "Collision" section and ensure all surface types are set up properly.
-    - Navigate to the "Physics" section and ensure the "Projectile" trace channel is configured so that bullets interact correctly with other objects.
+    - Navigate to the "Physics" section and ensure all surface types are set up properly.
+    - Navigate to the "Collision" section and ensure the "Projectile" trace channel is configured so that bullets interact correctly with other objects.
     - See [Default Engine Configuration](../wiki/Configuration#default-engine-configuration) for more information.
   - Finally, navigate to the "Terminal Ballistics" section, which contains the plugin specific configuration settings.
     - Ensure settings are configured to your preferences and that surfaces are mapped correctly.
