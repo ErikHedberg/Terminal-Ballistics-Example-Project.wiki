@@ -1,6 +1,6 @@
 # Overview
 A client/server will only have the ability to initiate projectile launches/simulation if the `UTBTerminalBallisticsSubsystem` exists on that client/server.  
-The existence of the `UTBTerminalBallisticsSubsystem` on a the client/server is based on the value of [`SimulationNetMode`](Configuration#ballistics) which allows for it to exist on the client, server, or on both.  
+The existence of the `UTBTerminalBallisticsSubsystem` on a the client/server is based on the value of [`SimulationNetMode`](Configuration#ballistics) in the plugin configuration which allows for it to exist on the client, server, or on both.  
 
 However, just because a projectile is simulated on one client that does not mean that it will automatically be simulated on any other client, or the server.  
 Those implementation details are up to the end user, and I will cover some examples in the [Networking and Replication](#networkingandreplication) section.  
