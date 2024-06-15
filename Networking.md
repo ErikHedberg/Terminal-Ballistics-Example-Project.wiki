@@ -16,7 +16,7 @@ The reasons for no default implementation of automatic replication of projectile
 # Networking and Replication
 1. One popular and simple method of projectile replication is to have the initiating client simulate that projectile, while also performing a multicast RPC to all other clients telling them to do the same. In this system, the initiating client is typically authoritive when it comes to the actual impacts, which may be problematic due to latency, packet loss, or even malicious actors.  
 
-1. Another approach is to also use a multicast RPC that allows all clients to simulate the projectile and see whatever VFX it causes, but to make the server the authority when it comes to impacts and damage causing. The downside to this is that now the location of impacts and the path the projectile takes won't look like anything any client sees, but rather what the server sees which is always different.  
+1. Another approach is to also use a multicast RPC that allows all clients to simulate the projectile and see whatever VFX it causes, but to make the server the authority when it comes to impacts and damage causing. The downside to this is that now the location of impacts and the path the projectile takes won't always look like what any client sees, but rather what the server sees which is always different.  
 
 1. Alternatively, you can instead make the initiating client partially authoritive, subject to validation by the server. This method could apply to any form of multicast or other replication method providing flexibility while maintaining greater accuracy as the initiating client's experience will not be substantially different than what they expect.  
 
