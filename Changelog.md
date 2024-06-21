@@ -1,6 +1,13 @@
 # Changelog
 
-<ins>Latest Version: v1.0.66</ins>
+<ins>Latest Version: v1.0.67</ins>
+
+## v1.0.67
+- Fixed "Ceramic" physical material asset using incorrect surface type and tags
+- Improved skeletal mesh collision algorithm<sup>1</sup>
+- Added a synchronous bullet firing function which runs on the game thread
+
+<sup>1</sup>Previously, collision tests were performed against the physics body of each bone, but those bodies could be made of multiple collision shapes which could lead to erroneous results. Instead, collisions are tested against individual collision shapes within each physics body, allowing for more precise and accurate collision detection.
 
 ## v1.0.66
 - Performance improvements<sup>1</sup>
@@ -10,7 +17,8 @@
 - Fixed incorrect calculation of frontal cross-sectional area in some cases
 - Removed "Instant" simulation option as it was not working as intended. A replacement is planned for an upcoming release
 - Made game mode functions virtual
-
+  
+  
 <sup>1</sup>: Details:
 - Drag calculation: ($\sim 2.9\mu s\ \text{down to} \ \sim 300ns$) ~89% speed increase
 - Penetration calculation: ($\sim 9.17\mu s\ \text{down to} \ \sim 3.7\mu s$) ~59% speed increase
