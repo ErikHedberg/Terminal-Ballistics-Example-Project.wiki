@@ -6,8 +6,12 @@
 - Fixed "Ceramic" physical material asset using incorrect surface type and tags
 - Improved skeletal mesh collision algorithm<sup>1</sup>
 - Added a synchronous bullet firing function which runs on the game thread
+- Improved wound cavity radii calculation<sup>2</sup>
+- Improved bullet deformation
 
-<sup>1</sup>Previously, collision tests were performed against the physics body of each bone, but those bodies could be made of multiple collision shapes which could lead to erroneous results. Instead, collisions are tested against individual collision shapes within each physics body, allowing for more precise and accurate collision detection.
+<sup>1</sup>Previously, collision tests were performed against the physics body of each bone, but those bodies could be made of multiple collision shapes which could lead to erroneous results. Instead, collisions are tested against individual collision shapes within each physics body, allowing for more precise and accurate collision detection.  
+  
+<sup>2</sup>Permanent cavity radius is now based on the radial stress exerted by the bullet, while the temporary cavity radius is determined using Von Mises failure criteria with a stress tensor calculated using the analytic solution to a rigid parabolic indenter in an elastic half-space.
 
 ## v1.0.66
 - Performance improvements<sup>1</sup>
