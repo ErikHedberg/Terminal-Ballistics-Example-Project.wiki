@@ -1,6 +1,12 @@
 # Changelog
 
-<ins>Latest Version: v1.0.67</ins>
+<ins>Latest Version: v1.0.68</ins>
+
+## v1.0.68
+- Crashfix when compiling with certain versions of MSVC
+- Crashfix for synchronous bullet firing function
+- Added "PreviousPenetrations" to impact result
+- Minor wound cavity radii change
 
 ## v1.0.67
 - Fixed "Ceramic" physical material asset using incorrect surface type and tags
