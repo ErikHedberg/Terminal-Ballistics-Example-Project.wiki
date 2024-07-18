@@ -3,7 +3,7 @@
 <ins>Latest Version: v1.0.68</ins>
 
 ## v1.0.68
-- Crashfix when compiling with certain versions of MSVC (removed internal testing debug log. Credit to VaaniTheOttsel for finding this)
+- Crashfix when compiling with certain versions of MSVC (Removed internal testing debug log. Credit to VaaniTheOttsel for finding this)
 - Crashfix for synchronous bullet firing function
 - Added "PreviousPenetrations" to impact result
 - Minor wound cavity radii change
