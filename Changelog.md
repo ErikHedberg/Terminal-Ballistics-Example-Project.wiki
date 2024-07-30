@@ -1,6 +1,13 @@
 # Changelog
 
-<ins>Latest Version: v1.0.68</ins>
+<ins>Latest Version: v1.0.69</ins>
+
+## v1.0.69
+- Fixed GameplayTag not being pulled from data asset correctly
+- Removed internal testing debug log that is not required
+- Fixed bug where skeletal mesh collisions would sometimes give an incorrect thickness
+- Added 'ForceShowPluginContent' metadata specifier to blueprint exposed bullet data asset parameters
+- Misc cleanup and IWYU improvements
 
 ## v1.0.68
 - Crashfix when compiling with certain versions of MSVC (Removed internal testing debug log. Credit to VaaniTheOttsel for finding this)
