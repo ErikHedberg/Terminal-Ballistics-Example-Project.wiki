@@ -56,7 +56,7 @@ Bullets are stored as data assets of the type "UBulletDataAsset" in the content 
     - BulletPointer: Globally scoped type alias `typedef TSharedPtr<FTBBullet> BulletPointer;`
     - BulletPointerUnique: Globally scoped type alias `typedef TUniquePtr<FBTBullet> BulletPointerUnique;`  
 
-A full listing of the `UTerminalBallisticsSubsystem` API is available [here.](../wiki/Terminal-Ballistics-Subsystem)
+A more exhaustive listing of the `UTerminalBallisticsSubsystem` API is available [here.](../wiki/Terminal-Ballistics-Subsystem)
 ______
 ### Adding and Firing Projectiles
 #### Launch Params
@@ -106,7 +106,9 @@ Using UTerminalBallisticsStatics:
 *Note: if you don't have an Id already, you can use `FTBProjectileId::CreateNew()` to generate one, or `FTBProjectileId::None`, which will have the subsystem generate one for you.*
 
 If you choose to reference the subsystem directly:
-- `FTBProjectileId AddAndFireBullet(const UBulletDataAsset* BulletDataAsset, const FTBLaunchParams& LaunchParams, const FTBProjectileId& Id, AActor* Owner = nullptr, int32 DebugType = 0)`
+- `FTBProjectileId AddAndFireBullet(const UBulletDataAsset* BulletDataAsset, const FTBLaunchParams& LaunchParams, const FTBProjectileId& Id, int32 DebugType = 0);`
+- `FTBProjectileId AddAndFireBullet(BulletPointer Bullet, const FTBLaunchParams& LaunchParams, int32 DebugType = 0, const FTBProjectileId& Id = FTBProjectileId::None)`
+
 - `FTBProjectileId AddAndFireProjectile(FTBProjectileSimData& ProjectileSimData, const FTBLaunchParams& LaunchParams, const FTBProjectileId& Id, AActor* Owner = nullptr, int32 DebugType = 0)`  
 
 ##### Adding, removing, and launching
@@ -190,6 +192,39 @@ void OnUpdateFunction(const FTBProjectileFlightData& CurrentFlightData)
 }
 Subsystem->AddAndFireBulletWithUpdate(Bullet, LaunchParams, &OnUpdateFunction);
 ```
+#### Additional C++ information
+<details>
+<summary>Frequently used C++ files and include directives</summary>
+
+```cpp
+#include "Core/TBStatics.h"
+```
+```cpp
+#include "Subsystems/TerminalBallisticsSubsystem.h
+```
+___
+**Data types**:
+```cpp
+#include "Core/TBBullets.h"
+```
+```cpp
+#include "Types/TBProjectile.h"
+```
+```cpp
+#include "Core/TBBulletDataAsset.h"
+```
+```cpp
+#include "Types/TBBulletInfo.h"
+```
+```cpp
+#include "Types/TBImpactParams.h"
+```
+```cpp
+#include "Types/TBLaunchTypes.h"
+```
+___
+</details>
+
 
 
 ### Tags
